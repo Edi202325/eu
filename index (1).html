@@ -1,0 +1,2817 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Edi &amp; Ami — Crăciun la Budapesta 2026</title>
+  <meta name="theme-color" content="#071c16" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Edi &amp; Ami 🎄" />
+  <link id="pwa-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23071c16'/%3E%3Crect x='4' y='4' width='120' height='120' rx='24' fill='none' stroke='%23f6c967' stroke-width='4'/%3E%3Cpolygon points='64,14 26,64 42,64 18,98 110,98 86,64 102,64' fill='%231b6346'/%3E%3Crect x='56' y='98' width='16' height='16' rx='3' fill='%236d4c3d'/%3E%3Ccircle cx='64' cy='16' r='8' fill='%23f6c967'/%3E%3Ccircle cx='48' cy='54' r='6' fill='%23c81e3a'/%3E%3Ccircle cx='78' cy='72' r='6' fill='%23f6c967'/%3E%3Ctext x='64' y='91' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='22' fill='%23fffaf0'%3EE%26amp;A%3C/text%3E%3C/svg%3E" />
+  <link id="pwa-apple-icon" rel="apple-touch-icon" href="" />
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <style>
+    :root {
+      --bg-deep: #071c16;
+      --bg-mid: #102a22;
+      --bg-berry: #1f0e16;
+      --crimson: #c81e3a;
+      --crimson-dark: #8e1127;
+      --pine: #164e38;
+      --pine-light: #1f6b4d;
+      --gold: #f6c967;
+      --gold-deep: #d49b2f;
+      --cream: #fffaf0;
+      --paper: #fdf8ee;
+      --ink: #1e2923;
+      --muted: #5a6a61;
+      --glass: rgba(12, 34, 27, 0.72);
+      --glass-border: rgba(246, 201, 103, 0.28);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--cream);
+      background: radial-gradient(circle at 20% 10%, #153c2e 0%, var(--bg-deep) 45%, var(--bg-berry) 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .festive-title {
+      font-family: Georgia, "Times New Roman", serif;
+      margin: 0;
+      letter-spacing: 0.2px;
+    }
+
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-1 { gap: 4px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .mb-1 { margin-bottom: 4px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .text-center { text-align: center; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) {
+      .grid-2-sm-1 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Decorative non-blocking overlays */
+    #snow-canvas, #garland-bar, #santa-flyer {
+      pointer-events: none !important;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+    }
+
+    /* Animated Christmas Garland */
+    #garland-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 36px;
+      z-index: 40;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-around;
+      background: linear-gradient(180deg, rgba(8, 32, 22, 0.92) 0%, rgba(8, 32, 22, 0) 100%);
+    }
+    .garland-wire {
+      position: absolute;
+      top: -12px; left: -2%; width: 104%; height: 24px;
+      border-bottom: 3px solid #1e5c41;
+      border-radius: 50%;
+    }
+    .bulb {
+      position: relative;
+      top: 7px;
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 45% 45%;
+      animation: twinkle 2.2s infinite ease-in-out;
+    }
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -4px; left: 2px;
+      width: 6px; height: 4px;
+      background: #2b473a;
+      border-radius: 2px;
+    }
+    .b-red { background: #ff4765; box-shadow: 0 0 12px #ff4765; animation-delay: 0s; }
+    .b-gold { background: #ffd466; box-shadow: 0 0 12px #ffd466; animation-delay: 0.45s; }
+    .b-green { background: #3ee68c; box-shadow: 0 0 12px #3ee68c; animation-delay: 0.9s; }
+    .b-blue { background: #5cc8ff; box-shadow: 0 0 12px #5cc8ff; animation-delay: 1.35s; }
+    .b-orange { background: #ff9447; box-shadow: 0 0 12px #ff9447; animation-delay: 1.75s; }
+    .garland-charm {
+      position: relative;
+      top: 4px;
+      font-size: 13px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* Santa Sleigh Animation */
+    #santa-flyer {
+      position: fixed;
+      top: 15%;
+      left: -340px;
+      z-index: 95;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 4px 16px rgba(0,0,0,0.75);
+      white-space: nowrap;
+      opacity: 0;
+    }
+    #santa-flyer.fly {
+      animation: santaFly 4.2s ease-in-out forwards;
+    }
+    @keyframes santaFly {
+      0% { left: -340px; top: 22%; opacity: 0; transform: rotate(-4deg); }
+      12% { opacity: 1; }
+      50% { top: 10%; transform: rotate(3deg); }
+      88% { opacity: 1; }
+      100% { left: 112%; top: 18%; opacity: 0; transform: rotate(-2deg); }
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: linear-gradient(135deg, #1b5940, #0d2e21);
+      color: var(--cream);
+      border: 1px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+      text-decoration: none;
+      font-family: inherit;
+      line-height: 1.2;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-red { background: linear-gradient(135deg, #d92646, #9c112a); color: #fff; box-shadow: 0 4px 14px rgba(200, 30, 58, 0.35); }
+    .btn-green { background: linear-gradient(135deg, #217a56, #134d36); color: #fff; box-shadow: 0 4px 14px rgba(22, 78, 56, 0.35); }
+    .btn-pine { background: rgba(255,255,255,0.1); color: var(--cream); border: 1px solid rgba(246, 201, 103, 0.32); }
+    .btn-gold { background: linear-gradient(135deg, #f8d47c, #d49628); color: #241605; box-shadow: 0 4px 14px rgba(246, 201, 103, 0.3); }
+    .btn-ghost { background: rgba(255,255,255,0.1); color: var(--cream); border: 1px solid rgba(255,255,255,0.18); }
+    .warm-card .btn-ghost, .modal-box .btn-ghost { background: #ece7dc; color: #374151; border-color: #d6cfc0; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+    .btn-full { width: 100%; }
+
+    /* Sync status dot */
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      background: #facc15;
+      box-shadow: 0 0 6px currentColor;
+      flex-shrink: 0;
+    }
+    .sync-dot.online { background: #22c55e; color: #22c55e; }
+    .sync-dot.local { background: #facc15; color: #facc15; }
+    .sync-dot.error { background: #ef4444; color: #ef4444; }
+
+    /* Inputs */
+    .input, select.input, textarea.input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid #d7cfc0;
+      background: #fffdf8;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .input:focus { border-color: var(--crimson); box-shadow: 0 0 0 3px rgba(200,30,58,0.14); }
+
+    /* Glass & Warm Cards */
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .warm-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1.5px solid rgba(212, 155, 47, 0.45);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .soft-box {
+      background: #f5efe2;
+      color: var(--ink);
+      border: 1px solid #e3d8c3;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .alert-card {
+      background: linear-gradient(135deg, rgba(168, 22, 46, 0.92), rgba(112, 14, 33, 0.94));
+      border: 1.5px solid rgba(255, 196, 107, 0.65);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 26px rgba(168, 22, 46, 0.35);
+    }
+
+    /* Candy-cane progress bar */
+    .candy-track {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(246, 201, 103, 0.35);
+    }
+    .warm-card .candy-track { background: #e5dccb; }
+    .candy-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #d92646 0px, #d92646 9px,
+        #fffaf0 9px, #fffaf0 18px
+      );
+      transition: width 0.45s cubic-bezier(.22,1,.36,1);
+    }
+    .candy-fill.green-stripe {
+      background: repeating-linear-gradient(
+        -45deg,
+        #1f7a55 0px, #1f7a55 9px,
+        #f6c967 9px, #f6c967 18px
+      );
+    }
+
+    /* Avatars */
+    .avatar-ring {
+      position: relative;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold);
+      background: linear-gradient(135deg, #1b5c42, #0d2d20);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+      cursor: pointer;
+    }
+    .avatar-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-sm { width: 34px; height: 34px; font-size: 17px; }
+    .avatar-md { width: 52px; height: 52px; font-size: 25px; }
+    .avatar-lg { width: 74px; height: 74px; font-size: 36px; }
+    .mini-by {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-deep);
+      display: inline-flex; align-items: center; justify-content: center;
+      overflow: hidden; font-size: 11px; background: #143f2d; color: #fff;
+      vertical-align: middle; margin-left: 4px;
+    }
+    .mini-by img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Login Screen */
+    #login-screen {
+      position: relative;
+      z-index: 20;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 46px 16px 28px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: rgba(10, 31, 24, 0.88);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(246, 201, 103, 0.45);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: 0 22px 60px rgba(0,0,0,0.6);
+      text-align: center;
+    }
+    .user-pick {
+      border: 2px solid rgba(246, 201, 103, 0.25);
+      background: rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 12px 8px;
+      cursor: pointer;
+      color: var(--cream);
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .user-pick.active {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(200, 30, 58, 0.34), rgba(22, 78, 56, 0.55));
+      box-shadow: 0 0 20px rgba(246, 201, 103, 0.24);
+      transform: translateY(-2px);
+    }
+
+    /* Main App Layout */
+    #main-app {
+      position: relative;
+      z-index: 15;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 44px 14px 96px;
+    }
+
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      background: rgba(9, 28, 22, 0.84);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 10px 14px;
+    }
+
+    /* Desktop Tabs & Mobile Bottom Nav */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      background: rgba(255,255,255,0.08);
+      color: #e6dfd0;
+      border: 1px solid rgba(246, 201, 103, 0.22);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff;
+      border-color: var(--gold);
+      box-shadow: 0 4px 16px rgba(200, 30, 58, 0.45);
+    }
+
+    #mobile-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 50;
+      background: rgba(8, 25, 19, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(246, 201, 103, 0.32);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 780px) {
+      #mobile-nav { display: none !important; }
+      #main-app { padding-bottom: 36px; }
+    }
+    .mnav-btn {
+      background: transparent;
+      border: none;
+      color: #c5d1ca;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 2px;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    .mnav-btn span.ico { font-size: 18px; }
+    .mnav-btn.active { color: var(--gold); background: rgba(246, 201, 103, 0.12); }
+
+    /* Interactive Tree SVG */
+    .tree-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .ornament { transition: all 0.35s ease; }
+    .ornament.lit { filter: drop-shadow(0 0 6px #ffd466); }
+    .star-lit { filter: drop-shadow(0 0 12px #ffd84d); }
+
+    /* Day Pills */
+    .day-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .day-pills::-webkit-scrollbar { display: none; }
+    .day-pill {
+      flex: 0 0 auto;
+      background: #efe7d8;
+      color: #2c3a32;
+      border: 1.5px solid #d7cbb4;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .day-pill.active {
+      background: linear-gradient(135deg, var(--crimson), #961229);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    /* Checkable Rows */
+    .item-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: #fffdf8;
+      border: 1px solid #e6dcc8;
+      margin-bottom: 8px;
+      transition: all 0.16s ease;
+    }
+    .item-row.done {
+      background: #eef7f1;
+      border-color: #a9d9bc;
+    }
+    .item-row.done .item-title {
+      text-decoration: line-through;
+      opacity: 0.68;
+    }
+    .chk-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid #c3b59b;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 2px;
+      transition: all 0.15s ease;
+    }
+    .item-row.done .chk-box {
+      background: #1b7a52;
+      border-color: #1b7a52;
+      color: #fff;
+    }
+    .time-badge {
+      display: inline-block;
+      background: #fae4e8;
+      color: #9e142c;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 7px;
+      margin-right: 5px;
+    }
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #145b3e;
+      background: #e1f3ea;
+      padding: 3px 8px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 5px;
+    }
+
+    /* BKK Tickets Grid */
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+    }
+    @media (max-width: 520px) {
+      .ticket-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+    .bkk-tkt {
+      height: 30px;
+      border-radius: 8px;
+      border: 1.5px solid #6b21a8;
+      background: linear-gradient(135deg, #9333ea, #6b21a8);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .bkk-tkt.used {
+      background: #e5e7eb;
+      border-color: #cbd5e1;
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+
+    /* Polaroid Cards */
+    .polaroid {
+      background: #fff;
+      color: #1f2937;
+      padding: 9px 9px 14px;
+      border-radius: 6px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+      border: 1px solid #e5dcc9;
+      text-align: center;
+    }
+    .polaroid-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(135deg, #163d2d, #2b1420);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #f6c967;
+      cursor: pointer;
+      position: relative;
+    }
+    .polaroid-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 14, 11, 0.8);
+      backdrop-filter: blur(6px);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #e9e2d3;
+      color: #333;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    /* Studio Canvas */
+    #studio-canvas {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 4px solid var(--gold-deep);
+      background: #102a22;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    /* Magic Globe */
+    .magic-globe {
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.42), rgba(20, 75, 58, 0.88) 55%, rgba(8, 28, 22, 0.98) 100%);
+      border: 3px solid var(--gold);
+      box-shadow: inset 0 0 26px rgba(255,255,255,0.28), 0 10px 26px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      color: var(--cream);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .magic-globe.shake { animation: globeShake 0.5s ease; }
+    @keyframes globeShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-10deg) scale(1.06); }
+      50% { transform: rotate(10deg) scale(1.06); }
+      75% { transform: rotate(-6deg) scale(1.03); }
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(246, 201, 103, 0.18);
+      color: var(--gold);
+      border: 1px solid rgba(246, 201, 103, 0.35);
+    }
+    .warm-card .tag {
+      background: #f2e8d2;
+      color: #7c5210;
+      border-color: #dec99c;
+    }
+
+    table.clean-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    table.clean-tbl th, table.clean-tbl td {
+      padding: 7px 6px;
+      border-bottom: 1px solid #e7decb;
+      text-align: left;
+    }
+    table.clean-tbl th { color: #7c1c2e; font-size: 11.5px; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <!-- Decorative non-blocking elements -->
+  <canvas id="snow-canvas"></canvas>
+  <div id="garland-bar" aria-hidden="true">
+    <div class="garland-wire"></div>
+    <span class="bulb b-red"></span>
+    <span class="garland-charm">🍊</span>
+    <span class="bulb b-gold"></span>
+    <span class="bulb b-green"></span>
+    <span class="garland-charm">🎀</span>
+    <span class="bulb b-blue"></span>
+    <span class="bulb b-orange"></span>
+    <span class="garland-charm">🍬</span>
+    <span class="bulb b-red"></span>
+    <span class="bulb b-gold"></span>
+    <span class="garland-charm">🍊</span>
+    <span class="bulb b-green"></span>
+    <span class="bulb b-blue"></span>
+    <span class="garland-charm">🎀</span>
+    <span class="bulb b-red"></span>
+  </div>
+  <div id="santa-flyer" aria-hidden="true">🦌🦌🔴🛷🎅 Ho Ho Ho! Bravo Edi &amp; Ami! ✨</div>
+  <div id="toast"></div>
+
+  <!-- =========================================================
+       LOGIN SCREEN (DOAR NOI DOI)
+  ========================================================== -->
+  <section id="login-screen">
+    <div class="login-card">
+      <div class="mb-3 flex justify-center">
+        <div id="login-couple-ring" class="avatar-ring avatar-lg" title="Încarcă poza voastră">🎄❤️</div>
+      </div>
+      <div class="tag mb-2">✨ 22 – 28 Decembrie 2026 ✨</div>
+      <h1 style="font-size:28px; color:var(--gold); margin-bottom:4px;">Edi &amp; Ami la Budapesta</h1>
+      <p style="font-size:13px; color:#d8e3dc; margin:0 0 16px;">Aplicația noastră privată de Crăciun 🎅🦌⛄</p>
+
+      <div class="grid-2 mb-3">
+        <button type="button" id="pick-edi" class="user-pick active">
+          <div id="login-edi-ring" class="avatar-ring avatar-md">🎅</div>
+          <div style="font-weight:800; font-size:14px;">Sunt Edi</div>
+        </button>
+        <button type="button" id="pick-ami" class="user-pick">
+          <div id="login-ami-ring" class="avatar-ring avatar-md">🦌</div>
+          <div style="font-weight:800; font-size:14px;">Sunt Ami</div>
+        </button>
+      </div>
+
+      <div class="mb-2" style="text-align:left;">
+        <label for="pin-input" style="font-size:12px; color:var(--gold); font-weight:700; display:block; margin-bottom:4px;">🔑 Codul nostru secret (doar noi doi):</label>
+        <input id="pin-input" type="password" inputmode="numeric" maxlength="12" placeholder="Introdu codul (ex: 2312)" class="input text-center" style="font-size:17px; letter-spacing:4px; font-weight:800;" />
+      </div>
+
+      <div id="pin-help-box" class="hidden mb-2" style="background:rgba(246,201,103,0.14); border:1px solid rgba(246,201,103,0.45); border-radius:12px; padding:10px; font-size:12px; color:#fff5db;">
+        <div>💡 Codul prestabilit este <strong>2312</strong> (ziua în care ajungem la Budapesta — 23 Decembrie!).</div>
+        <button type="button" id="btn-autofill-pin" class="btn btn-gold btn-sm mt-2">✨ Completează automat 2312</button>
+      </div>
+
+      <div id="login-err" class="hidden mb-2" style="color:#ff8fa3; font-size:12px; font-weight:700;"></div>
+
+      <button type="button" id="btn-enter" class="btn btn-red btn-full mb-2" style="font-size:15px; padding:13px;">
+        🎄 Intră în Crăciunul Nostru
+      </button>
+
+      <div class="flex justify-center gap-2 mt-2">
+        <button type="button" id="btn-pin-help" class="btn btn-pine btn-sm">🔑 Ajutor cod</button>
+        <button type="button" id="btn-login-studio" class="btn btn-pine btn-sm">📸 Poze profil</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STUDIO FOTO MODAL (ZOOM + POZIȚIE X/Y + DECUPARE CUPLU)
+  ========================================================== -->
+  <div id="studio-modal" class="overlay hidden">
+    <div class="modal-box">
+      <button type="button" id="btn-close-studio" class="modal-close">✕</button>
+      <h2 style="font-size:24px; color:var(--crimson); margin-bottom:4px;">📸 Studio Foto Edi &amp; Ami</h2>
+      <p style="font-size:12px; color:#4b5563; margin-bottom:10px;">Încarcă pozele voastre reale! Apar în profil, header și pe cele 3 globuri aurii din Bradul de Crăciun 🎄</p>
+
+      <div class="grid-3 mb-3">
+        <button type="button" id="slot-couple" class="btn btn-red btn-sm">❤️ Cuplu</button>
+        <button type="button" id="slot-edi" class="btn btn-ghost btn-sm">🎅 Edi</button>
+        <button type="button" id="slot-ami" class="btn btn-ghost btn-sm">🦌 Ami</button>
+      </div>
+
+      <canvas id="studio-canvas" width="320" height="320"></canvas>
+
+      <div class="flex flex-wrap justify-center gap-2 mb-3">
+        <label class="btn btn-green btn-sm" style="cursor:pointer;">
+          📁 Alege poză din telefon
+          <input id="studio-file" type="file" accept="image/*" class="hidden" />
+        </label>
+        <button type="button" id="btn-use-couple" class="btn btn-gold btn-sm">✂️ Decupează din Poza de Cuplu</button>
+        <button type="button" id="btn-del-slot" class="btn btn-ghost btn-sm">🗑️ Șterge</button>
+      </div>
+
+      <div class="soft-box mb-3">
+        <div class="mb-2">
+          <div class="flex justify-between" style="font-size:11.5px; font-weight:700;">
+            <span>🔍 Zoom</span><span id="lbl-zoom">100%</span>
+          </div>
+          <input id="rng-zoom" type="range" min="100" max="280" value="100" style="width:100%;" />
+        </div>
+        <div class="mb-2">
+          <div class="flex justify-between" style="font-size:11.5px; font-weight:700;">
+            <span>↔️ Stânga / Dreapta</span><span id="lbl-x">0</span>
+          </div>
+          <input id="rng-x" type="range" min="-120" max="120" value="0" style="width:100%;" />
+        </div>
+        <div>
+          <div class="flex justify-between" style="font-size:11.5px; font-weight:700;">
+            <span>↕️ Sus / Jos</span><span id="lbl-y">0</span>
+          </div>
+          <input id="rng-y" type="range" min="-120" max="120" value="0" style="width:100%;" />
+        </div>
+      </div>
+
+      <button type="button" id="btn-save-photo" class="btn btn-red btn-full">💾 Salvează poza pe profil &amp; glob</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SHARE & WHATSAPP MODAL (DOAR NOI DOI)
+  ========================================================== -->
+  <div id="share-modal" class="overlay hidden">
+    <div class="modal-box">
+      <button type="button" id="btn-close-share" class="modal-close">✕</button>
+      <h2 style="font-size:24px; color:var(--crimson); margin-bottom:2px;">💌 Doar Noi Doi &amp; Instalare</h2>
+      <p style="font-size:12px; color:#4b5563; margin-bottom:10px;">Trimite aplicația pe WhatsApp și puneți-o pe ecranul principal al telefonului!</p>
+
+      <div class="soft-box mb-3">
+        <label for="pub-url" style="font-size:11.5px; font-weight:800; display:block; margin-bottom:4px;">🔗 Linkul aplicației voastre (Netlify / GitHub Pages):</label>
+        <input id="pub-url" type="url" placeholder="https://edi-ami-budapesta-26.netlify.app" class="input mb-2" style="font-size:12px;" />
+        <label for="wa-msg" style="font-size:11.5px; font-weight:800; display:block; margin-bottom:4px;">💬 Mesaj WhatsApp (editabil):</label>
+        <textarea id="wa-msg" rows="4" class="input mb-2" style="font-size:12px;"></textarea>
+
+        <div class="grid-2 mb-2">
+          <a id="wa-web-link" href="#" target="_blank" rel="noopener" class="btn btn-green btn-sm">💚 WhatsApp Web</a>
+          <a id="wa-app-link" href="#" class="btn btn-green btn-sm">📱 Deschide WhatsApp</a>
+        </div>
+        <div class="grid-2">
+          <button type="button" id="btn-native-share" class="btn btn-gold btn-sm">📤 Share Telefon</button>
+          <button type="button" id="btn-copy-wa" class="btn btn-ghost btn-sm">📋 Copiază mesajul</button>
+        </div>
+      </div>
+
+      <div class="soft-box" style="font-size:12px; line-height:1.5;">
+        <div style="font-weight:800; color:var(--crimson); margin-bottom:4px;">📲 Instalare pe ecran (Full-Screen):</div>
+        <div><strong>Android (Chrome / Samsung):</strong> Meniu (⋮) → <em>Adaugă pe ecranul de pornire</em>.</div>
+        <div><strong>iPhone (Safari):</strong> Butonul Share (↑) → <em>Add to Home Screen</em>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LIGHTBOX MODAL (POLAROID)
+  ========================================================== -->
+  <div id="lightbox" class="overlay hidden">
+    <div style="position:relative; max-width:92vw; text-align:center;">
+      <button type="button" id="btn-close-lb" class="modal-close" style="top:-12px; right:-12px;">✕</button>
+      <img id="lb-img" src="" alt="Amintire Edi și Ami" style="max-width:90vw; max-height:74vh; border-radius:14px; border:4px solid var(--cream); box-shadow:0 18px 48px rgba(0,0,0,0.75);" />
+      <div id="lb-title" class="festive-title" style="color:var(--gold); font-size:22px; margin-top:10px;"></div>
+      <div id="lb-sub" style="color:var(--cream); font-size:12px; opacity:0.85;">Edi &amp; Ami • Budapesta 2026 ❤️</div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SYNC & BACKUP MODAL (FIREBASE REST API + JSON BACKUP)
+  ========================================================== -->
+  <div id="sync-modal" class="overlay hidden">
+    <div class="modal-box">
+      <button type="button" id="btn-close-sync" class="modal-close">✕</button>
+      <h2 style="font-size:24px; color:var(--crimson); margin-bottom:2px;">☁️ Sincronizare Live &amp; Backup</h2>
+      <p style="font-size:12px; color:#4b5563; margin-bottom:10px;">Conectează telefoanele prin Firebase Realtime Database ca să vedeți bifele, bugetul și pozele în timp real!</p>
+
+      <div id="sync-status-box" class="soft-box mb-3 flex items-center gap-2" style="font-size:12.5px; font-weight:700;">
+        <span id="sync-modal-dot" class="sync-dot local"></span>
+        <span id="sync-status-text">🟡 Mod local (salvat pe telefon)</span>
+      </div>
+
+      <div class="soft-box mb-3">
+        <label for="fb-url-in" style="font-size:11.5px; font-weight:800; display:block; margin-bottom:4px;">🔥 URL Firebase Realtime Database:</label>
+        <input id="fb-url-in" type="url" placeholder="https://...-default-rtdb.europe-west1.firebasedatabase.app" class="input mb-2" style="font-size:12px;" />
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btn-fb-connect" class="btn btn-green btn-sm" style="flex:1;">🔗 Conectează</button>
+          <button type="button" id="btn-fb-now" class="btn btn-gold btn-sm">🔄 Sincronizează acum</button>
+          <button type="button" id="btn-fb-disconnect" class="btn btn-ghost btn-sm">Deconectează</button>
+        </div>
+        <p style="font-size:11px; color:#64746c; margin:8px 0 0;">
+          💡 Când ești conectat și trimiți linkul din <strong>💌 Trimite</strong>, linkul include automat baza de date ca partenerul să se conecteze cu un singur click!
+        </p>
+      </div>
+
+      <div class="soft-box">
+        <div style="font-size:13px; font-weight:800; color:#0d261c; margin-bottom:4px;">💾 Salvare de Siguranță (Backup)</div>
+        <p style="font-size:11.5px; color:#4b5563; margin:0 0 8px;">Descarcă toate bifele, cheltuielile, biletele BKK, parfumurile și pozele într-un fișier pe telefon.</p>
+        <div class="grid-2">
+          <button type="button" id="btn-export-json" class="btn btn-gold btn-sm">⬇️ Descarcă (.json)</button>
+          <label class="btn btn-red btn-sm" style="cursor:pointer;">
+            ⬆️ Încarcă (.json)
+            <input id="import-json-in" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN APP
+  ========================================================== -->
+  <div id="main-app" class="hidden">
+    <header class="top-header">
+      <div class="flex items-center gap-2">
+        <div id="hdr-avatar" class="avatar-ring avatar-sm" title="Schimbă profilul">🎅</div>
+        <div>
+          <div style="font-weight:800; font-size:14.5px; color:var(--gold);">Edi &amp; Ami — Budapesta 🎄</div>
+          <div style="font-size:11px; color:#cfe0d7;">
+            Conectat ca <strong id="hdr-user-name" style="color:#fff;">Edi</strong> • <span id="sync-badge">💾 Salvat local</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="btn-switch-user" class="btn btn-pine btn-sm" title="Schimbă Edi / Ami">🔄 Schimbă</button>
+        <button type="button" id="btn-open-sync" class="btn btn-pine btn-sm" title="Sincronizare Live & Backup">
+          <span id="hdr-sync-dot" class="sync-dot local"></span> ☁️ Sync
+        </button>
+        <button type="button" id="btn-open-studio" class="btn btn-red btn-sm">📸 Poze</button>
+        <button type="button" id="btn-open-share" class="btn btn-gold btn-sm">💌 Trimite</button>
+        <button type="button" id="btn-snow" class="btn btn-pine btn-sm" title="Ninsoare ON/OFF">❄️ ON</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD HERO: CLOCKS + COUNTDOWN + INTERACTIVE TREE -->
+    <section class="grid-2 grid-2-sm-1 mb-3">
+      <div class="glass-card flex" style="flex-direction:column; justify-content:space-between; gap:10px;">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="tag">⏳ Numărătoare inversă</span>
+            <span id="cd-badge" style="font-size:12px; font-weight:800; color:var(--gold);">...</span>
+          </div>
+          <div class="grid-2 mb-2">
+            <div style="background:rgba(255,255,255,0.08); border-radius:14px; padding:10px; text-align:center;">
+              <div style="font-size:11px; color:#cbd8d1;">🇭🇺 Ora Budapesta (HU)</div>
+              <div id="clk-hu" style="font-size:22px; font-weight:800; color:var(--gold); font-variant-numeric:tabular-nums;">--:--</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.08); border-radius:14px; padding:10px; text-align:center;">
+              <div style="font-size:11px; color:#cbd8d1;">🇷🇴 Ora România (RO)</div>
+              <div id="clk-ro" style="font-size:22px; font-weight:800; color:#fff; font-variant-numeric:tabular-nums;">--:--</div>
+            </div>
+          </div>
+          <div style="font-size:11.5px; color:#d4e2db; text-align:center; margin-bottom:8px;">
+            ⏰ România este cu <strong>+1 oră</strong> înaintea Ungariei (13:00 HU = 14:00 RO)
+          </div>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(246,201,103,0.3); border-radius:14px; padding:10px 12px;">
+          <div class="flex items-center justify-between">
+            <div>
+              <div style="font-size:11px; color:var(--gold); font-weight:800;">🏠 CAZAREA NOASTRĂ</div>
+              <div style="font-size:14.5px; font-weight:800;">Aranykéz utca 7, Budapesta</div>
+              <div style="font-size:11.5px; color:#d2dfd8;">Check-in: 23 Dec, 15:00 • Checkout: 27 Dec, 11:00</div>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Aranyk%C3%A9z+utca+7+Budapest" target="_blank" rel="noopener" class="btn btn-gold btn-sm">📍 Maps</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE CHRISTMAS TREE -->
+      <div class="glass-card tree-wrap">
+        <div class="flex items-center justify-between" style="width:100%; margin-bottom:4px;">
+          <h2 style="font-size:18px; color:var(--gold);">🎄 Bradul Nostru Magic</h2>
+          <span id="tree-pct" class="tag">0% aprins</span>
+        </div>
+        <svg id="xmas-tree-svg" viewBox="0 0 260 225" style="width:100%; max-width:255px; height:auto;">
+          <defs>
+            <clipPath id="clip-couple"><circle cx="130" cy="88" r="19" /></clipPath>
+            <clipPath id="clip-edi"><circle cx="96" cy="142" r="18" /></clipPath>
+            <clipPath id="clip-ami"><circle cx="164" cy="142" r="18" /></clipPath>
+          </defs>
+          <!-- Trunk -->
+          <rect x="118" y="182" width="24" height="30" rx="5" fill="#6b4226" />
+          <!-- Snow ground -->
+          <ellipse cx="130" cy="212" rx="112" ry="11" fill="#e9f5f0" opacity="0.9" />
+          <!-- Pine layers -->
+          <polygon points="130,22 72,96 188,96" fill="#176143" stroke="#0f4730" stroke-width="2" />
+          <polygon points="130,62 56,144 204,144" fill="#1a704d" stroke="#0f4730" stroke-width="2" />
+          <polygon points="130,104 42,190 218,190" fill="#1d7d56" stroke="#0f4730" stroke-width="2" />
+          <!-- Star -->
+          <polygon id="tree-star" points="130,4 135,17 149,17 138,25 142,38 130,30 118,38 122,25 111,17 125,17" fill="#5e5235" stroke="#f6c967" stroke-width="1.5" />
+          <!-- Small ornaments (10 lit progressively) -->
+          <circle class="ornament" id="orn-0" cx="110" cy="64" r="5.5" fill="#475569" />
+          <circle class="ornament" id="orn-1" cx="150" cy="64" r="5.5" fill="#475569" />
+          <circle class="ornament" id="orn-2" cx="84" cy="116" r="5.5" fill="#475569" />
+          <circle class="ornament" id="orn-3" cx="130" cy="118" r="5.5" fill="#475569" />
+          <circle class="ornament" id="orn-4" cx="176" cy="116" r="5.5" fill="#475569" />
+          <circle class="ornament" id="orn-5" cx="68" cy="174" r="6" fill="#475569" />
+          <circle class="ornament" id="orn-6" cx="104" cy="176" r="6" fill="#475569" />
+          <circle class="ornament" id="orn-7" cx="132" cy="170" r="6" fill="#475569" />
+          <circle class="ornament" id="orn-8" cx="162" cy="176" r="6" fill="#475569" />
+          <circle class="ornament" id="orn-9" cx="194" cy="174" r="6" fill="#475569" />
+
+          <!-- 3 Photo Baubles (Clickable) -->
+          <g id="bauble-couple" style="cursor:pointer;">
+            <circle cx="130" cy="88" r="20.5" fill="#9c112a" stroke="#f6c967" stroke-width="2.5" />
+            <text id="btxt-couple" x="130" y="94" text-anchor="middle" font-size="16">❤️</text>
+            <image id="bimg-couple" href="" x="111" y="69" width="38" height="38" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-couple)" class="hidden" />
+          </g>
+          <g id="bauble-edi" style="cursor:pointer;">
+            <circle cx="96" cy="142" r="19.5" fill="#144d38" stroke="#f6c967" stroke-width="2.5" />
+            <text id="btxt-edi" x="96" y="148" text-anchor="middle" font-size="16">🎅</text>
+            <image id="bimg-edi" href="" x="78" y="124" width="36" height="36" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-edi)" class="hidden" />
+          </g>
+          <g id="bauble-ami" style="cursor:pointer;">
+            <circle cx="164" cy="142" r="19.5" fill="#7c1d3d" stroke="#f6c967" stroke-width="2.5" />
+            <text id="btxt-ami" x="164" y="148" text-anchor="middle" font-size="16">🦌</text>
+            <image id="bimg-ami" href="" x="146" y="124" width="36" height="36" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-ami)" class="hidden" />
+          </g>
+
+          <!-- Cute Snowman with Green Bucket -->
+          <g transform="translate(212, 162)">
+            <circle cx="16" cy="36" r="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+            <circle cx="16" cy="17" r="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+            <polygon points="8,9 24,9 21,-5 11,-5" fill="#1d6f5c" stroke="#0f4739" stroke-width="1" />
+            <circle cx="13" cy="15" r="1.3" fill="#1e293b" />
+            <circle cx="19" cy="15" r="1.3" fill="#1e293b" />
+            <polygon points="16,17 22,19 16,20" fill="#f97316" />
+          </g>
+          <!-- Gifts -->
+          <rect x="44" y="190" width="22" height="18" rx="3" fill="#c81e3a" />
+          <rect x="53" y="190" width="4" height="18" fill="#f6c967" />
+          <rect x="44" y="197" width="22" height="4" fill="#f6c967" />
+          <rect x="70" y="194" width="18" height="14" rx="3" fill="#f6c967" />
+          <rect x="77" y="194" width="4" height="14" fill="#c81e3a" />
+        </svg>
+        <div class="candy-track mt-2">
+          <div id="tree-bar" class="candy-fill"></div>
+        </div>
+        <div id="tree-caption" style="font-size:11.5px; color:#d7e5de; margin-top:5px; text-align:center;">
+          Bifați locuri &amp; provocări pentru a aprinde bradul! ✨
+        </div>
+      </div>
+    </section>
+
+    <!-- CRITICAL 49 MIN TRANSFER ALERT -->
+    <div class="alert-card mb-3">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div style="font-size:12.5px; line-height:1.45;">
+          <strong style="color:var(--gold);">🚨 ATENȚIE LEGĂTURĂ ÎNTORS (Duminică, 27 Dec — doar 49 minute!):</strong>
+          FlixBus ajunge în Arad (Autogara Tabita) la <strong>16:05 RO</strong>, iar trenul CFR pleacă spre Botoșani la <strong>16:54 RO</strong>. Chemați <strong>Bolt / Uber</strong> imediat ce coborâți (~10–14 min)!
+        </div>
+      </div>
+    </div>
+
+    <!-- DESKTOP TAB BAR -->
+    <nav class="tab-bar" id="desktop-tabs">
+      <button type="button" class="tab-btn active" data-tab="itin">🗺️ Itinerar</button>
+      <button type="button" class="tab-btn" data-tab="chk">✅ Checklist &amp; Transport</button>
+      <button type="button" class="tab-btn" data-tab="food">🛒 Cumpărături &amp; Mese</button>
+      <button type="button" class="tab-btn" data-tab="budget">💰 Buget &amp; Convertor</button>
+      <button type="button" class="tab-btn" data-tab="fun">🎁 Fun, Parfumuri &amp; Poze</button>
+    </nav>
+
+    <!-- =========================================================
+         TAB 1: ITINERAR
+    ========================================================== -->
+    <section id="tab-itin" class="tab-panel">
+      <div class="warm-card">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+          <h2 style="font-size:21px; color:var(--crimson);">🗺️ Programul Zilelor (22–27 Dec)</h2>
+          <span id="itin-prog-lbl" class="tag">0/0 bifate</span>
+        </div>
+
+        <div id="day-pills" class="day-pills mb-2"></div>
+        <div id="day-note" class="soft-box mb-3" style="font-size:12px;"></div>
+        <div id="itin-list"></div>
+
+        <!-- Add custom stop -->
+        <div class="soft-box mt-3">
+          <div style="font-size:12.5px; font-weight:800; color:var(--crimson); margin-bottom:6px;">➕ Adaugă un loc sau o activitate nouă în această zi</div>
+          <div class="grid-2 mb-2">
+            <input id="add-itin-time" type="text" placeholder="Ora (ex: 16:00)" class="input" />
+            <input id="add-itin-title" type="text" placeholder="Loc / activitate (ex: Cafea caldă)" class="input" />
+          </div>
+          <input id="add-itin-desc" type="text" placeholder="Detalii opționale (adresă, sfat)" class="input mb-2" />
+          <button type="button" id="btn-add-itin" class="btn btn-green btn-sm">➕ Adaugă în itinerar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: CHECKLIST & TRANSPORT
+    ========================================================== -->
+    <section id="tab-chk" class="tab-panel hidden">
+      <div class="warm-card mb-3">
+        <h2 style="font-size:20px; color:var(--crimson); margin-bottom:8px;">🚆 Rezumat Transport &amp; Bilete BKK</h2>
+        <div class="soft-box mb-3" style="font-size:12.5px; line-height:1.55;">
+          <div>• <strong>DUS (Marți, 22 Dec):</strong> Tren CFR Botoșani (<strong>15:10</strong>) → Arad (sosire 23 Dec dimineața)</div>
+          <div>• <strong>DUS (Miercuri, 23 Dec):</strong> FlixBus Arad Autogara Tabita (<strong>09:30 RO</strong>) → Budapest Népliget (<strong>13:01 HU</strong>)</div>
+          <div>• <strong>ÎNTORS (Duminică, 27 Dec):</strong> FlixBus Népliget (<strong>10:30 HU</strong>) → Arad Tabita (<strong>16:05 RO</strong>) → Bolt/Uber → Tren CFR Arad (<strong>16:54 RO</strong>) → Botoșani</div>
+          <div>• <strong>Bagaje FlixBus:</strong> 1 bagaj mână (max 7 kg) + 1 bagaj cală (max 20 kg) / persoană.</div>
+          <div>• <strong>BKK BudapestGO:</strong> 2× <em>Block of 10 tickets</em> (4.500 Ft / set = <strong>9.000 Ft total</strong>). Transfer permis între M1/M2/M3/M4 într-o direcție.</div>
+        </div>
+
+        <div class="soft-box">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+            <div>
+              <div style="font-weight:800; font-size:14px; color:#581c87;">🚇 Contor Bilete BKK (20 bilete total)</div>
+              <div style="font-size:11.5px; color:#555;">Rămase: <strong id="bkk-left-lbl">20</strong> / 20 (apăsați „-2 bilete” când validați amândoi)</div>
+            </div>
+            <div class="flex gap-1">
+              <button type="button" id="btn-bkk-use2" class="btn btn-red btn-sm">-2 bilete (Amândoi)</button>
+              <button type="button" id="btn-bkk-use1" class="btn btn-ghost btn-sm">-1</button>
+              <button type="button" id="btn-bkk-reset" class="btn btn-ghost btn-sm">↺ Reset</button>
+            </div>
+          </div>
+          <div id="bkk-grid" class="ticket-grid"></div>
+        </div>
+      </div>
+
+      <div class="warm-card">
+        <div class="flex items-center justify-between mb-2">
+          <h2 style="font-size:20px; color:var(--crimson);">✅ Checklist Final de Plecare</h2>
+          <span id="chk-prog-lbl" class="tag">0/10</span>
+        </div>
+        <div class="candy-track mb-3"><div id="chk-bar" class="candy-fill green-stripe"></div></div>
+        <div id="chk-list"></div>
+
+        <div class="flex gap-2 mt-3">
+          <input id="add-chk-in" type="text" placeholder="Adaugă un obiect în bagaj / checklist..." class="input" />
+          <button type="button" id="btn-add-chk" class="btn btn-green btn-sm">➕ Adaugă</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: CUMPĂRĂTURI & MESE
+    ========================================================== -->
+    <section id="tab-food" class="tab-panel hidden">
+      <div class="grid-2 grid-2-sm-1 mb-3">
+        <!-- Lidl Arad -->
+        <div class="warm-card">
+          <div class="flex items-center justify-between mb-1">
+            <h2 style="font-size:18px; color:var(--crimson);">🛒 Lidl Arad (23 Dec)</h2>
+            <span class="tag">91 – 152+ lei</span>
+          </div>
+          <p style="font-size:11.5px; color:var(--muted); margin:0 0 10px;">
+            Calea Aurel Vlaicu 41–43 (5 min de gară, deschide 07:00). Card tichete de masă (separați non-food). Puneți alimentele în troler în cala FlixBus!
+          </p>
+          <div id="shop-arad-list"></div>
+          <div class="flex gap-2 mt-2">
+            <input id="add-arad-in" type="text" placeholder="Adaugă produs Arad..." class="input" />
+            <button type="button" id="btn-add-arad" class="btn btn-green btn-sm">➕</button>
+          </div>
+        </div>
+
+        <!-- Budapesta -->
+        <div class="warm-card">
+          <div class="flex items-center justify-between mb-1">
+            <h2 style="font-size:18px; color:var(--crimson);">🛍️ De luat din Budapesta</h2>
+            <span class="tag">80 – 130 lei (5.430–8.800 Ft)</span>
+          </div>
+          <p style="font-size:11.5px; color:var(--muted); margin:0 0 10px;">
+            Legume proaspete, piept de pui, ouă, smântână de gătit, apă (include garanție 4×50 Ft) și rolă de hârtie.
+          </p>
+          <div id="shop-bp-list"></div>
+          <div class="flex gap-2 mt-2">
+            <input id="add-bp-in" type="text" placeholder="Adaugă produs Budapesta..." class="input" />
+            <button type="button" id="btn-add-bp" class="btn btn-green btn-sm">➕</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mese la Cazarica -->
+      <div class="warm-card mb-3">
+        <h2 style="font-size:19px; color:var(--crimson); margin-bottom:10px;">🍳 Mese la Cazărică (Aranykéz utca 7)</h2>
+        <div class="grid-2 grid-2-sm-1">
+          <div class="soft-box">
+            <div style="font-weight:800; color:var(--crimson); margin-bottom:4px;">Ziua 2 (24 Decembrie — Ajun)</div>
+            <div style="font-size:12.5px; line-height:1.5;">
+              • <strong>Mic dejun:</strong> Ouă fierte sau prăjite, pâine cu cremă de brânză + felii de roșii și castraveți.<br/>
+              • <strong>Prânz:</strong> Lipii calde cu brânză, pui, roșii și altele + cartofi prăjiți lângă.
+            </div>
+          </div>
+          <div class="soft-box">
+            <div style="font-weight:800; color:var(--crimson); margin-bottom:4px;">Ziua 3 (25 Decembrie — Crăciun)</div>
+            <div style="font-size:12.5px; line-height:1.5;">
+              • <strong>Mic dejun:</strong> Crenvurști, omletă, roșii / castraveți.<br/>
+              • <strong>Prânz:</strong> Paste cu pui / sos de roșii și chiftele / pesto și pui.<br/>
+              • <strong>Cină:</strong> Pizza congelată la cuptor (rapid) SAU piure de cartofi cu sos alb &amp; pui / sos de roșii &amp; chiftele.
+            </div>
+          </div>
+          <div class="soft-box">
+            <div style="font-weight:800; color:var(--crimson); margin-bottom:4px;">Ziua 4 (26 Decembrie)</div>
+            <div style="font-size:12.5px; line-height:1.5;">
+              • <strong>Mic dejun:</strong> Lipii calde (cu brânză, crenvurști / șuncă).
+            </div>
+          </div>
+          <div class="soft-box">
+            <div style="font-weight:800; color:var(--crimson); margin-bottom:4px;">Ziua 5 (27 Decembrie) &amp; Pachet Drum</div>
+            <div style="font-size:12.5px; line-height:1.5;">
+              • <strong>Mic dejun:</strong> Ouă fierte/prăjite + ce mai rămâne prin frigider.<br/>
+              • <strong>🎒 Pachet pentru drum:</strong> Burgeri cu pui, șnițele de pui, gustări din magazin.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mese in Oras -->
+      <div class="warm-card">
+        <h2 style="font-size:19px; color:var(--crimson); margin-bottom:10px;">🍔 Mese în Oraș (Estimare Buget)</h2>
+        <div style="overflow-x:auto;">
+          <table class="clean-tbl">
+            <thead>
+              <tr><th>Zi / Local</th><th>Ce comandăm</th><th>HUF</th><th>RON</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>23 Dec • Smashy</strong></td><td>2× House Cheeseburger</td><td>3.980 Ft</td><td>~60 lei</td></tr>
+              <tr><td><strong>23 Dec • Niki Kürtőskalács</strong></td><td>1× simplu nucă + 1× cu cremă</td><td>3.500 Ft</td><td>~51 lei</td></tr>
+              <tr><td><strong>23 Dec • Crudo Pizza</strong></td><td>1× New Yorker (45 cm)</td><td>5.750 Ft</td><td>~90 lei</td></tr>
+              <tr style="background:#f7efe0;"><td><strong>Total Ziua 1</strong></td><td></td><td><strong>13.230 Ft</strong></td><td><strong>~200 lei</strong></td></tr>
+              <tr><td><strong>24 Dec • Piața Centrală</strong></td><td>Lángos (1 la comun / 2 buc.)</td><td>2.000–4.000 Ft</td><td>29–58 lei</td></tr>
+              <tr><td><strong>24 Dec • Mama Gulaș</strong></td><td>Paprikaș pui + Pâine usturoi + Paprikaș cartofi</td><td>5.800 Ft</td><td>~84 lei</td></tr>
+              <tr style="background:#f7efe0;"><td><strong>Total Ziua 2</strong></td><td></td><td><strong>7.800–9.800 Ft</strong></td><td><strong>113–142 lei</strong></td></tr>
+              <tr><td><strong>25 Dec • Kürtőskalács</strong></td><td>Kürtissimo / Pichler / Molnár's (dacă e deschis)</td><td>2.000–5.000 Ft</td><td>0–73 lei</td></tr>
+              <tr><td><strong>26 Dec • Travis' Tenders</strong></td><td>Combo Sandwich + Combo Ultra + Loaded Shake</td><td>7.770 Ft</td><td>~113 lei</td></tr>
+              <tr><td><strong>26 Dec • Pirate Empire 🏴‍☠️</strong></td><td>Cină rezervată (buget alocat 300 lei)</td><td>~20.700 Ft</td><td>~300 lei</td></tr>
+              <tr style="background:#f7efe0;"><td><strong>Total Ziua 4</strong></td><td></td><td><strong>~28.470 Ft</strong></td><td><strong>~413 lei</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: BUGET & CONVERTOR
+    ========================================================== -->
+    <section id="tab-budget" class="tab-panel hidden">
+      <div class="grid-2 grid-2-sm-1 mb-3">
+        <!-- Convertor HUF <-> RON -->
+        <div class="warm-card">
+          <h2 style="font-size:19px; color:var(--crimson); margin-bottom:6px;">💱 Convertor Rapid HUF ↔ RON</h2>
+          <p style="font-size:11.5px; color:var(--muted); margin:0 0 10px;">
+            💳 <strong>Regula POS:</strong> Plătiți MEREU în <strong>HUF</strong>, niciodată conversie în RON/EUR!
+          </p>
+          <div class="soft-box mb-2">
+            <label for="conv-rate" style="font-size:11px; font-weight:800;">Curs (1 RON = ? HUF):</label>
+            <input id="conv-rate" type="number" step="0.5" value="78" class="input mt-1" />
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="conv-huf" style="font-size:11.5px; font-weight:800;">🇭🇺 Forinți (HUF)</label>
+              <input id="conv-huf" type="number" placeholder="ex: 4500" class="input mt-1" />
+            </div>
+            <div>
+              <label for="conv-ron" style="font-size:11.5px; font-weight:800;">🇷🇴 Lei (RON)</label>
+              <input id="conv-ron" type="number" placeholder="ex: 60" class="input mt-1" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1 mt-2">
+            <button type="button" class="btn btn-ghost btn-sm q-huf" data-val="2000">2.000 Ft</button>
+            <button type="button" class="btn btn-ghost btn-sm q-huf" data-val="4000">4.000 Ft</button>
+            <button type="button" class="btn btn-ghost btn-sm q-huf" data-val="4500">4.500 Ft</button>
+            <button type="button" class="btn btn-ghost btn-sm q-huf" data-val="9000">9.000 Ft</button>
+            <button type="button" class="btn btn-ghost btn-sm q-huf" data-val="20700">20.700 Ft</button>
+          </div>
+        </div>
+
+        <!-- Budget Summary -->
+        <div class="warm-card">
+          <div class="flex items-center justify-between mb-1">
+            <h2 style="font-size:19px; color:var(--crimson);">💰 Tracker Buget (1.500 RON)</h2>
+            <span id="bud-pct" class="tag">0%</span>
+          </div>
+          <div class="grid-2 my-2" style="margin:10px 0;">
+            <div class="soft-box text-center">
+              <div style="font-size:11px; color:var(--muted);">Cheltuit total</div>
+              <div id="bud-spent" style="font-size:21px; font-weight:800; color:var(--crimson);">0 RON</div>
+            </div>
+            <div class="soft-box text-center">
+              <div style="font-size:11px; color:var(--muted);">Rămas din 1.500</div>
+              <div id="bud-left" style="font-size:21px; font-weight:800; color:#156947;">1.500 RON</div>
+            </div>
+          </div>
+          <div class="candy-track mb-2"><div id="bud-bar" class="candy-fill"></div></div>
+          <div id="bud-split" style="font-size:12px; color:var(--muted); text-align:center;">
+            🎅 Edi: 0 RON • 🦌 Ami: 0 RON
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Expense -->
+      <div class="warm-card">
+        <h3 style="font-size:17px; color:var(--crimson); margin-bottom:8px;">➕ Adaugă o cheltuială</h3>
+        <div class="grid-2 mb-2">
+          <input id="exp-name" type="text" placeholder="Ex: Smashy burgers, BKK..." class="input" />
+          <div class="flex gap-2">
+            <input id="exp-amt" type="number" step="0.5" placeholder="Sumă" class="input" />
+            <select id="exp-curr" class="input" style="max-width:95px;">
+              <option value="HUF">HUF</option>
+              <option value="RON">RON</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2 mb-2">
+          <select id="exp-cat" class="input">
+            <option value="🍔 Mâncare">🍔 Mâncare</option>
+            <option value="🛒 Supermarket">🛒 Supermarket</option>
+            <option value="🚇 Transport">🚇 Transport</option>
+            <option value="⛸️ Activități">⛸️ Activități</option>
+            <option value="🎁 Cadouri / Altele">🎁 Cadouri / Altele</option>
+          </select>
+          <button type="button" id="btn-add-exp" class="btn btn-red">➕ Salvează cheltuiala</button>
+        </div>
+        <div id="exp-list" class="mt-3"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 5: FUN, PROVOCĂRI, PARFUMURI & ALBUM POLAROID
+    ========================================================== -->
+    <section id="tab-fun" class="tab-panel hidden">
+      <div class="grid-2 grid-2-sm-1 mb-3">
+        <!-- Magic Snow Globe -->
+        <div class="warm-card text-center">
+          <h2 style="font-size:19px; color:var(--crimson); margin-bottom:6px;">🔮 Globul Magic de Crăciun</h2>
+          <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">Scutură globul pentru o idee drăguță, o provocare romantică sau un mini-sfat de moment!</p>
+          <div id="magic-globe" class="magic-globe">
+            <div style="font-size:32px;">❄️🎄✨</div>
+            <div style="font-size:11.5px; font-weight:700; margin-top:4px;">Apasă să scuturi!</div>
+          </div>
+          <div id="globe-result" class="soft-box" style="font-size:13px; font-weight:700; color:#1c3d2d; min-height:54px; display:flex; align-items:center; justify-content:center;">
+            Apasă pe globul de zăpadă pentru surpriza voastră 🎅❤️
+          </div>
+        </div>
+
+        <!-- Christmas Challenges -->
+        <div class="warm-card">
+          <div class="flex items-center justify-between mb-1">
+            <h2 style="font-size:19px; color:var(--crimson);">🏆 Provocări de Cuplu</h2>
+            <span id="chal-prog-lbl" class="tag">0/10</span>
+          </div>
+          <p style="font-size:11.5px; color:var(--muted); margin:0 0 8px;">La fiecare provocare bifată, Moș Crăciun și Rudolph zboară pe ecran! 🛷🦌</p>
+          <div id="chal-list"></div>
+        </div>
+      </div>
+
+      <!-- Niche Perfume Journal -->
+      <div class="warm-card mb-3">
+        <h2 style="font-size:19px; color:var(--crimson); margin-bottom:4px;">🧴 Jurnal Parfumuri Niche (23 Dec)</h2>
+        <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">
+          NEROLI Opera (Sospiro) • Belodore Flagship (The Harmonist &amp; BORNTOSTANDOUT) • Superz Budapest. Nu uitați pixul pentru blottere! ✍️
+        </p>
+        <div id="perf-list" class="mb-3"></div>
+        <div class="soft-box">
+          <div style="font-size:12px; font-weight:800; color:var(--crimson); margin-bottom:6px;">➕ Adaugă un parfum testat</div>
+          <div class="grid-2 mb-2">
+            <input id="perf-name" type="text" placeholder="Nume parfum (ex: Sospiro Vibrato)" class="input" />
+            <input id="perf-shop" type="text" placeholder="Magazin (NEROLI / Belodore / Superz)" class="input" />
+          </div>
+          <div class="grid-2 mb-2">
+            <input id="perf-note" type="text" placeholder="Cum miroase / impresie..." class="input" />
+            <div class="flex gap-2">
+              <select id="perf-rate" class="input">
+                <option value="10/10 🤩">10/10 🤩</option>
+                <option value="9/10 🔥">9/10 🔥</option>
+                <option value="8/10 😍">8/10 😍</option>
+                <option value="7/10 👍">7/10 👍</option>
+                <option value="6/10 🙂">6/10 🙂</option>
+                <option value="5/10 😐">5/10 😐</option>
+              </select>
+              <button type="button" id="btn-add-perf" class="btn btn-red btn-sm">➕ Salvează</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Polaroid Album -->
+      <div class="warm-card">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+          <div>
+            <h2 style="font-size:19px; color:var(--crimson);">📷 Albumul Nostru Polaroid</h2>
+            <p style="font-size:11.5px; color:var(--muted); margin:2px 0 0;">Apasă pe rame ca să încarci pozele voastre sau să le vezi mare (Lightbox) ✨</p>
+          </div>
+          <label class="btn btn-green btn-sm" style="cursor:pointer;">
+            ➕ Adaugă Polaroid Nou
+            <input id="add-pol-file" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+        <div id="polaroid-grid" class="grid-3"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav id="mobile-nav" class="hidden">
+    <button type="button" class="mnav-btn active" data-tab="itin"><span class="ico">🗺️</span><span>Itinerar</span></button>
+    <button type="button" class="mnav-btn" data-tab="chk"><span class="ico">✅</span><span>Checklist</span></button>
+    <button type="button" class="mnav-btn" data-tab="food"><span class="ico">🛒</span><span>Mese</span></button>
+    <button type="button" class="mnav-btn" data-tab="budget"><span class="ico">💰</span><span>Buget</span></button>
+    <button type="button" class="mnav-btn" data-tab="fun"><span class="ico">🎁</span><span>Fun</span></button>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+
+      // =========================================================
+      // OPȚIONAL: Lipește aici URL-ul bazei tale Firebase Realtime Database
+      // (ex: "https://proiect-default-rtdb.europe-west1.firebasedatabase.app")
+      // ca să fie conectat automat pe orice telefon fără configurare!
+      // =========================================================
+      const DEFAULT_FIREBASE_URL = "";
+
+      // PWA Icon + Manifest (Full-screen install)
+      function setupPWA() {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 512; c.height = 512;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#071c16';
+          ctx.fillRect(0, 0, 512, 512);
+          ctx.strokeStyle = '#f6c967';
+          ctx.lineWidth = 14;
+          ctx.strokeRect(18, 18, 476, 476);
+          ctx.fillStyle = '#1b6346';
+          ctx.beginPath();
+          ctx.moveTo(256, 62); ctx.lineTo(112, 245); ctx.lineTo(175, 245);
+          ctx.lineTo(76, 385); ctx.lineTo(436, 385); ctx.lineTo(337, 245);
+          ctx.lineTo(400, 245); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#6d4c3d';
+          ctx.fillRect(224, 385, 64, 62);
+          ctx.fillStyle = '#f6c967';
+          ctx.beginPath(); ctx.arc(256, 70, 26, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#c81e3a';
+          ctx.beginPath(); ctx.arc(195, 212, 20, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#f6c967';
+          ctx.beginPath(); ctx.arc(312, 286, 20, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fffaf0';
+          ctx.font = 'bold 78px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('E&A', 256, 355);
+
+          const pngUrl = c.toDataURL('image/png');
+          const appleLink = $('pwa-apple-icon');
+          if (appleLink) appleLink.href = pngUrl;
+
+          const manifest = {
+            name: 'Edi & Ami — Budapesta 2026',
+            short_name: 'Edi & Ami 🎄',
+            start_url: window.location.href.split('#')[0],
+            display: 'standalone',
+            background_color: '#071c16',
+            theme_color: '#071c16',
+            icons: [{ src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const manLink = $('pwa-manifest');
+          if (manLink) manLink.href = URL.createObjectURL(blob);
+        } catch (e) {}
+      }
+      setupPWA();
+
+      // =========================================================
+      // TRIP DATA (ALL DETAILS FROM YOUR DOCUMENTS)
+      // =========================================================
+      const DAYS = [
+        {
+          id: 'd22', label: 'Mar 22', full: 'Marți, 22 Decembrie — Plecare din Botoșani',
+          note: '🚆 Drum de noapte spre Arad (~15–16 ore). Luați carnetele de elev vizate (2026–2027) + buletinele pentru gratuitate clasa a II-a!',
+          items: [
+            { id: 'i22_1', time: '15:10 RO', title: 'Plecare cu trenul CFR din Botoșani spre Arad', desc: 'Drum de noapte (~15–16 ore). Carnete elev vizate + buletine + gustări de tren.', map: 'Gara Botosani' }
+          ]
+        },
+        {
+          id: 'd23', label: 'Mie 23', full: 'Miercuri, 23 Decembrie — Arad, Sosire, Parfumuri & Târguri',
+          note: '🕒 Atenție la fusul orar: după intrarea în Ungaria scădem 1 oră! Alimentele de la Lidl Arad merg în troler, în cala autocarului (stau reci ca la frigider).',
+          items: [
+            { id: 'i23_1', time: '06:50 RO', title: 'Sosire în Gara Arad', desc: 'Verificare bagaje și plecare pe jos spre Lidl Arad (5 min).', map: 'Gara Arad' },
+            { id: 'i23_2', time: '07:15 RO', title: 'Cumpărături la Lidl Arad', desc: 'Calea Aurel Vlaicu 41–43 (deschide 07:00). Card tichete de masă (separați non-food). 4 mic dejunuri, prânz 24 dec, prânz+cină 25 dec + apă/gustări.', map: 'Lidl Calea Aurel Vlaicu 41-43 Arad' },
+            { id: 'i23_3', time: '08:30 RO', title: 'Bolt / Uber spre Autogara Tabita', desc: 'Calea Aurel Vlaicu 275B (~10–14 min). FlixBus pleacă la 09:30 RO.', map: 'Autogara Tabita Calea Aurel Vlaicu 275B Arad' },
+            { id: 'i23_4', time: '13:01 HU', title: 'Sosire FlixBus la Budapest Népliget', desc: 'Luați metroul albastru M3 (direcția Újpest-központ, 4 stații) până la Kálvin tér (~13 min).', map: 'Budapest Nepliget' },
+            { id: 'i23_5', time: '13:30 HU', title: 'Prânz la Smashy 🍔', desc: 'Baross utca 4, lângă Kálvin tér. (2× House Cheeseburger = 3.980 Ft / ~60 RON)', map: 'Smashy Baross utca 4 Budapest' },
+            { id: 'i23_6', time: '15:00 HU', title: 'Check-in la Aranykéz utca 7 🏠', desc: 'Lăsăm bagajele și punem alimentele din Arad în frigider.', map: 'Aranykez utca 7 Budapest' },
+            { id: 'i23_7', time: '15:15 HU', title: 'Biblioteca ELTE (verificare rapidă)', desc: 'La 3 minute pe jos de cazare.', map: 'ELTE University Library Budapest' },
+            { id: 'i23_8', time: '15:30 HU', title: 'Tur Parfumuri Niche 1: NEROLI Opera 🧴', desc: 'Andrássy út 26 (închide 18:00) – Sospiro & niche rar. (~15 min pe jos sau M1 până la Opera). Pix pt blottere!', map: 'NEROLI Opera Andrassy ut 26 Budapest' },
+            { id: 'i23_9', time: '16:30 HU', title: 'Tur Parfumuri Niche 2: Belodore Flagship 🧴', desc: 'Andrássy út 27, vizavi (închide 19:00) – The Harmonist & BORNTOSTANDOUT.', map: 'Belodore Andrassy ut 27 Budapest' },
+            { id: 'i23_10', time: '17:20 HU', title: 'Tur Parfumuri Niche 3: Superz Budapest 🧴', desc: 'Deák Ferenc u. 14 / Fashion Street (închide 20:00, 12 min pe jos).', map: 'Superz Deak Ferenc utca 14 Budapest' },
+            { id: 'i23_11', time: '18:10 HU', title: 'Târgurile de Crăciun & Dunărea noaptea 🎄✨', desc: 'Vörösmarty Classic Xmas (până 21:00) → Városháza Park → Advent Bazilika (proiecție 3D, până 22:00) → Pantofii de pe Dunăre → Parlamentul luminat.', map: 'Advent Bazilika Budapest' },
+            { id: 'i23_12', time: '19:00 HU', title: 'Gustarea zilei: Kürtőskalács 🥨', desc: 'Pichler sau Niki Kürtőskalács (din afara târgurilor): 1 simplu nucă + 1 cu cremă (~3.500 Ft).', map: 'Niki Kurtoskalacs Budapest' },
+            { id: 'i23_13', time: '20:15 HU', title: 'Cină la Crudo Pizza 🍕', desc: 'Fehér Hajó u. 2–6 (închide 21:30 — ajungeți până în 20:30!). 1× New Yorker 45cm (~5.750 Ft). Backup: #1 BIRRIA Taco Bar.', map: 'Crudo Pizza Feher Hajo utca 2-6 Budapest' },
+            { id: 'i23_14', time: '21:20 HU', title: 'Ultimele opriri: Párisi Udvar & The Moon 🌙', desc: 'Piarista köz 1, la doar 3 minute de cazare.', map: 'Parisi Udvar Budapest' }
+          ]
+        },
+        {
+          id: 'd24', label: 'Joi 24', full: 'Joi, 24 Decembrie (Ajun) — Piața Centrală, Buda & Mama Goulash',
+          note: '🚶‍♂️ 100% pe jos! Notă BKK de Ajun: transportul de suprafață se oprește ~15:00–16:00, metroul circulă până ~18:00.',
+          items: [
+            { id: 'i24_1', time: '08:30 HU', title: 'Mic dejun gătit la cazare 🍳', desc: 'Ouă fierte/prăjite, pâine cu cremă de brânză, roșii și castraveți.', map: 'Aranykez utca 7 Budapest' },
+            { id: 'i24_2', time: '09:30 HU', title: 'Piața Centrală & For Sale Pub (exterior)', desc: 'Singura zi deschisă (închide între 12:00 și 14:00)!', map: 'Great Market Hall Budapest' },
+            { id: 'i24_3', time: '10:15 HU', title: 'Gustarea zilei: Lángos la etajul Pieței Centrale', desc: 'Luați 1 și împărțiți la doi (~2.000 Ft) sau câte unul (~4.000 Ft).', map: 'Great Market Hall Budapest' },
+            { id: 'i24_4', time: '11:15 HU', title: 'Plimbare pe Váci utca & faleza Dunării', desc: 'Plimbare lejeră de Ajun prin centru.', map: 'Vaci utca Budapest' },
+            { id: 'i24_5', time: '12:45 HU', title: 'Prânz rapid la cazare + pauză de odihnă', desc: 'Lipii calde cu brânză, pui, roșii + cartofi prăjiți.', map: 'Aranykez utca 7 Budapest' },
+            { id: 'i24_6', time: '14:45 HU', title: 'Buda pe înserat și noaptea 🏰✨', desc: '100% pe jos peste Podul cu Lanțuri: Castelul lui Buda, Biserica Matthias și Bastionul Pescarilor (luminile se aprind după 16:00!).', map: 'Fishermans Bastion Budapest' },
+            { id: 'i24_7', time: '17:45 HU', title: 'Retur pe jos peste Podul cu Lanțuri', desc: 'Priveliște magică de Ajun peste Dunăre spre centru.', map: 'Szechenyi Chain Bridge Budapest' },
+            { id: 'i24_8', time: '18:30 HU', title: 'Cină de Ajun la Mama Goulash 🍲', desc: 'Dob utca 31 (16 min de cazare, deschis 11:00–23:00, walk-in). Ajungeți la 18:15–18:30! Paprikaș pui + pâine usturoi + paprikaș cartofi (~5.800 Ft).', map: 'Mama Goulash Dob utca 31 Budapest' }
+          ]
+        },
+        {
+          id: 'd25', label: 'Vin 25', full: 'Vineri, 25 Decembrie (Crăciun) — Insula Margareta & Patinaj Citadella',
+          note: '⛸️ CRĂCIUN FERICIT! Pentru patinaj la Citadella Ice Terrace luați obligatoriu: carnete elev vizate + buletine + 4.000 Ft CASH (garanție returnabilă patine)!',
+          items: [
+            { id: 'i25_1', time: '09:00 HU', title: 'Mic dejun de Crăciun la cazare 🎄', desc: 'Crenvurști, omletă, roșii și castraveți.', map: 'Aranykez utca 7 Budapest' },
+            { id: 'i25_2', time: '10:30 HU', title: 'Saint Margaret\'s Island (Insula Margareta)', desc: 'Plimbare liniștită de dimineață de Crăciun în natură.', map: 'Margaret Island Budapest' },
+            { id: 'i25_3', time: '13:00 HU', title: 'Prânz la cazare + odihnă 🍝', desc: 'Paste cu pui / sos de roșii și chiftele / pesto și pui.', map: 'Aranykez utca 7 Budapest' },
+            { id: 'i25_4', time: '15:00 HU', title: 'Podul Libertății → Statuia Gerard Sagredo → Gellért Hill', desc: 'Urcare panoramică până la Citadella.', map: 'Liberty Bridge Budapest' },
+            { id: 'i25_5', time: '16:30 HU', title: 'Patinaj la Citadella Ice Terrace ⛸️✨', desc: 'E-Ticket Discounted Students. Carnete elev + buletine + 4.000 Ft CASH garanție patine.', map: 'Citadella Budapest' },
+            { id: 'i25_6', time: '17:50 HU', title: 'Coborâre spre cazare & Gustare dulce', desc: 'Pe jos sau 1–2 stații până la Ferenciek tere. Kürtőskalács de la Kürtissimo (dacă e deschis) sau dulce din rucsac.', map: 'Ferenciek tere Budapest' },
+            { id: 'i25_7', time: '19:00 HU', title: 'Cină caldă la cazare (+ opțional Advent Bazilika)', desc: 'Pizza la cuptor sau piure cu sos alb & pui. Advent Bazilika deschis până la 20:00.', map: 'Advent Bazilika Budapest' }
+          ]
+        },
+        {
+          id: 'd26', label: 'Sâm 26', full: 'Sâmbătă, 26 Decembrie — Buda pe zi, Piața Eroilor & Pirate Empire',
+          note: '🏴‍☠️ Seara avem rezervare confirmată la Pirate Empire (18:30, 2 persoane) — buget alocat 300 lei!',
+          items: [
+            { id: 'i26_1', time: '09:00 HU', title: 'Mic dejun la cazare', desc: 'Lipii calde cu brânză, crenvurști / șuncă.', map: 'Aranykez utca 7 Budapest' },
+            { id: 'i26_2', time: '10:45 HU', title: 'Buda pe zi & Budavári Advent (12:00–18:00)', desc: 'Autobuz 16 de lângă Deák Ferenc tér direct sus pe deal (Castel, Matthias, Bastion).', map: 'Buda Castle Budapest' },
+            { id: 'i26_3', time: '12:45 HU', title: 'Memorial of the Old National Theatre', desc: 'Zona Blaha Lujza tér.', map: 'Blaha Lujza ter Budapest' },
+            { id: 'i26_4', time: '13:15 HU', title: 'Prânz la Travis\' Tenders 🍗', desc: 'Vitkovics Mihály u. 8 (Combo Sandwich + Combo Ultra + Loaded Shake ~7.770 Ft). Backup: Laffa / Simon\'s Burger.', map: 'Travis Tenders Vitkovics Mihaly utca 8 Budapest' },
+            { id: 'i26_5', time: '14:20 HU', title: 'McDonald\'s Nyugati (cel mai frumos Mc!)', desc: 'Scurtă oprire exterior + interior la gara Nyugati.', map: 'McDonalds Nyugati Budapest' },
+            { id: 'i26_6', time: '14:45 HU', title: 'Plimbare pe Andrássy Avenue + gustare', desc: 'Spre parcul orașului; opțional kürtőskalács sau lángos de la Lángosos.', map: 'Andrassy Avenue Budapest' },
+            { id: 'i26_7', time: '15:30 HU', title: 'Castelul Vajdahunyad & Heroes Square ✨', desc: 'Luminile se aprind după 16:15 — perfect pentru poze!', map: 'Vajdahunyad Castle Budapest' },
+            { id: 'i26_8', time: '17:45 HU', title: 'Metrou galben M1 (Hősök tere → Opera)', desc: '~6 min cu metroul istoric, apoi 4–5 min pe jos spre restaurant.', map: 'Hosok tere Budapest' },
+            { id: 'i26_9', time: '18:30 HU', title: 'Cină la Pirate Empire 🏴‍☠️🍖', desc: 'Nagymező u. 41 — rezervare confirmată (2 persoane, buget ~300 lei).', map: 'Pirate Empire Nagymezo utca 41 Budapest' },
+            { id: 'i26_10', time: '20:30 HU', title: 'Plimbare finală spre cazare & pregătire bagaje', desc: '~15–20 min pe jos. Pregătim pachetul de drum (burgeri / șnițele de pui).', map: 'Aranykez utca 7 Budapest' }
+          ]
+        },
+        {
+          id: 'd27', label: 'Dum 27', full: 'Duminică, 27 Decembrie — Drumul spre casă',
+          note: '🚨 ATENȚIE: La Arad aveți doar 49 MINUTE între FlixBus (16:05 RO) și trenul CFR (16:54 RO)! Comandați Bolt/Uber din secundă 1!',
+          items: [
+            { id: 'i27_1', time: '08:00 HU', title: 'Mic dejun & ultimele verificări în apartament', desc: 'Ouă + ce mai e prin frigider. Verificăm pașapoarte/buletine, încărcătoare, pachet drum.', map: 'Aranykez utca 7 Budapest' },
+            { id: 'i27_2', time: '09:15 HU', title: 'Checkout Aranykéz utca 7 → Metrou M3 → Népliget', desc: 'Pe jos până la Deák Ferenc tér / Ferenciek tere → M3 (Kőbánya-Kispest) → Népliget (~20 min).', map: 'Budapest Nepliget' },
+            { id: 'i27_3', time: '10:30 HU', title: 'Plecare FlixBus din Budapest Népliget', desc: 'Fiți în autogară cel târziu la 10:00 HU!', map: 'Budapest Nepliget' },
+            { id: 'i27_4', time: '16:05 RO', title: 'Sosire FlixBus Arad → Bolt/Uber imediat! 🚕', desc: 'Din fața Autogării Tabita direct spre Gara Arad (~10–14 min).', map: 'Gara Arad' },
+            { id: 'i27_5', time: '16:54 RO', title: 'Plecare tren CFR Arad → Botoșani 🚆', desc: 'Drum bun spre casă cu cele mai frumoase amintiri! ❤️🎄', map: 'Gara Arad' }
+          ]
+        }
+      ];
+
+      const DEFAULT_CHECKLIST = [
+        { id: 'c1', text: 'Bilete tren CFR (22 Dec 15:10 Botoșani–Arad & 27 Dec 16:54 Arad–Botoșani)' },
+        { id: 'c2', text: 'Bilete FlixBus salvate offline (23 Dec 09:30 & 27 Dec 10:30)' },
+        { id: 'c3', text: 'Bilete E-Ticket Citadella Ice Terrace (25 Dec, 16:30)' },
+        { id: 'c4', text: 'Confirmare rezervare Pirate Empire (26 Dec, 18:30)' },
+        { id: 'c5', text: 'Carnete de elev vizate (2026–2027) + Buletine' },
+        { id: 'c6', text: 'Minim 4.000 Ft CASH (garanție returnabilă patine Citadella)' },
+        { id: 'c7', text: 'Aplicația BudapestGO instalată + card adăugat (2× Block of 10 = 9.000 Ft)' },
+        { id: 'c8', text: 'Cardul de tichete de masă pentru Lidl Arad + 2 sacoșe textile' },
+        { id: 'c9', text: 'Pix pentru blottere la testarea parfumurilor niche' },
+        { id: 'c10', text: 'Regula POS: Plătim MEREU în HUF, niciodată conversie în RON/EUR!' }
+      ];
+
+      const SHOP_ARAD = [
+        { id: 'sa1', text: 'Pâine feliată (4–10 lei)', cat: 'Brutărie' },
+        { id: 'sa2', text: 'Chifle de burger (6–10 lei)', cat: 'Brutărie' },
+        { id: 'sa3', text: 'Lipii (6–10 lei)', cat: 'Brutărie' },
+        { id: 'sa4', text: 'Pesmet (6–12 lei)', cat: 'Bază & Sosuri' },
+        { id: 'sa5', text: 'Un sos (~20 lei)', cat: 'Bază & Sosuri' },
+        { id: 'sa6', text: 'Paste (4–8 lei)', cat: 'Bază & Sosuri' },
+        { id: 'sa7', text: 'Gustări / sărățele & dulciuri (20–30 lei)', cat: 'Dulciuri' },
+        { id: 'sa8', text: 'Cremă de brânză (6–9 lei)', cat: 'Lactate' },
+        { id: 'sa9', text: 'Crenvurști (6–15 lei)', cat: 'Mezeluri' },
+        { id: 'sa10', text: 'Brânză (6–15 lei)', cat: 'Lactate' },
+        { id: 'sa11', text: 'Șuncă (7–13 lei)', cat: 'Mezeluri' }
+      ];
+
+      const SHOP_BP = [
+        { id: 'sb1', text: 'Castraveți 1–2 buc. (~400–800 Ft / 6–12 RON)' },
+        { id: 'sb2', text: 'Roșii ~500 g (~500–900 Ft / 7,5–13 RON)' },
+        { id: 'sb3', text: 'Cartofi ~1,2–1,5 kg pt piure & prăjiți (~450–650 Ft / 6,5–9,5 RON)' },
+        { id: 'sb4', text: 'Piept de pui ~1–1,2 kg pt șnițele/paste/piure (~1.630–2.500 Ft / 24–36,5 RON)' },
+        { id: 'sb5', text: 'Ouă ~12 buc. (~1.000–1.350 Ft / 14,5–19,5 RON)' },
+        { id: 'sb6', text: 'Smântână de gătit 400–500 ml (~400–900 Ft / 6–13 RON)' },
+        { id: 'sb7', text: 'Cremă de brânză 150–200 g (dacă nu am luat din Arad, ~450–700 Ft)' },
+        { id: 'sb8', text: 'Apă 4×2L incl. garanție 4×50 Ft (~700–900 Ft / 10–13 RON)' },
+        { id: 'sb9', text: 'Rolă de hârtie 2 role (~350–800 Ft / 5–12 RON)' }
+      ];
+
+      const CHALLENGES = [
+        { id: 'ch1', text: 'Sărut sub luminițele de la Advent Bazilika la proiecția 3D 💋✨' },
+        { id: 'ch2', text: 'Selfie de cuplu cu Parlamentul luminat în spate 🏛️📸' },
+        { id: 'ch3', text: 'Fiecare alege un parfum niche surpriză pentru celălalt la NEROLI/Belodore 🧴❤️' },
+        { id: 'ch4', text: 'Împărțim un Kürtőskalács fierbinte pe frigul de seară 🥨❄️' },
+        { id: 'ch5', text: 'O tură completă de mână pe gheață la Citadella fără să cădem ⛸️🤝' },
+        { id: 'ch6', text: 'Gătim împreună micul dejun de Crăciun la cazărică 🍳🎄' },
+        { id: 'ch7', text: 'Facem o poză în stil pirat la Pirate Empire 🏴‍☠️⚔️' },
+        { id: 'ch8', text: 'Poză romantică pe Bastionul Pescarilor după apus 🏰🌙' },
+        { id: 'ch9', text: 'Spunem „Köszönöm” (Mulțumesc) la cel puțin 3 vânzători din Budapesta 🇭🇺😊' },
+        { id: 'ch10', text: 'Prindem trenul din Arad pe 27 Dec ca niște campioni ai sprintului 🏃‍♂️🏃‍♀️💨' }
+      ];
+
+      const GLOBE_IDEAS = [
+        '💋 Opriți-vă chiar acum pentru o îmbrățișare de 15 secunde și o poză spontană!',
+        '🥨 Regula de aur: dacă vedeți un Kürtőskalács aburind cu scorțișoară, e semn să-l luați!',
+        '🧴 Provocare parfum: cine ghicește primul 2 note dintr-un blotter câștigă un masaj la picioare seara!',
+        '📸 Faceți un video scurt de 5 secunde cu voi râzând, pentru montajul de la finalul vacanței!',
+        '☕ Căutați un colț cu luminițe calde și spuneți fiecare care a fost momentul preferat de până acum.',
+        '⛸️ La Citadella Ice Terrace, cel care rezistă cel mai elegant pe gheață alege filmul de seară!',
+        '🎅 Mini-sfat: verificați bateria telefoanelor și aveți cardul setat pe plată în HUF!',
+        '🏰 Pe Bastionul Pescarilor, urcați și pe scările laterale pentru un cadru fără mulțime.',
+        '🏴‍☠️ La Pirate Empire, comandați ceva ce n-ați mai încercat niciodată împreună!',
+        '❤️ Trimiteți o poză drăguță și celor de acasă ca să vadă cât de frumos e Crăciunul vostru!'
+      ];
+
+      const DEFAULT_PERFUMES = [
+        { id: 'p1', name: 'Sospiro Vibrato / Erba Pura', shop: 'NEROLI Opera', rate: 'De testat 🧴', note: 'Andrássy út 26 (închide 18:00)' },
+        { id: 'p2', name: 'BORNTOSTANDOUT (Dirty Rice / Drunk Lovers)', shop: 'Belodore Flagship', rate: 'De testat 🧴', note: 'Andrássy út 27 (închide 19:00)' },
+        { id: 'p3', name: 'Superz Budapest (Cezar / Morocco / Endless)', shop: 'Superz Fashion St.', rate: 'De testat 🧴', note: 'Deák Ferenc u. 14 (închide 20:00)' }
+      ];
+
+      const PRESET_POLAROIDS = [
+        { key: 'lights', title: 'Noi doi la luminițele de Crăciun 🎄✨' },
+        { key: 'sun', title: 'Îmbrățișare la soare ☀️💛' },
+        { key: 'snowman', title: 'Ami & Omul de Zăpadă cu găleată verde ⛄💚' }
+      ];
+
+      const DEF_STATE = {
+        checked: {},
+        checkedBy: {},
+        checkedAt: {},
+        photos: { couple: '', edi: '', ami: '' },
+        presets: { lights: '', sun: '', snowman: '' },
+        extraPols: [],
+        customItin: [],
+        customChk: [],
+        customArad: [],
+        customBp: [],
+        bkkLeft: 20,
+        expenses: [],
+        perfumes: DEFAULT_PERFUMES,
+        pubUrl: '',
+        updatedAt: 0
+      };
+
+      let state = JSON.parse(JSON.stringify(DEF_STATE));
+      let user = 'Edi';
+      let pin = '2312';
+      let activeDay = 'd23';
+      let snowOn = true;
+      let studioSlot = 'couple';
+      let studioImg = null;
+
+      // =========================================================
+      // FIREBASE REST API LIVE SYNC
+      // =========================================================
+      let firebaseUrl = '';
+      let syncState = 'local';
+      let pushTimer = null;
+      let pollTimer = null;
+
+      function cleanDbUrl(raw) {
+        return (raw || '').trim().replace(/\/+$/, '');
+      }
+
+      function getDbEndpoint() {
+        if (!firebaseUrl) return '';
+        return `${firebaseUrl}/edi_ami_bp2026_${encodeURIComponent(pin)}.json`;
+      }
+
+      function setSyncStatus(mode, customText) {
+        syncState = mode;
+        const hdrDot = $('hdr-sync-dot');
+        const modDot = $('sync-modal-dot');
+        const modTxt = $('sync-status-text');
+        const badge = $('sync-badge');
+        if (hdrDot) hdrDot.className = 'sync-dot ' + mode;
+        if (modDot) modDot.className = 'sync-dot ' + mode;
+        if (mode === 'online') {
+          if (modTxt) modTxt.textContent = customText || '🟢 Conectat live între telefoane';
+          if (badge) badge.textContent = '🟢 Sincronizat live';
+        } else if (mode === 'error') {
+          if (modTxt) modTxt.textContent = customText || '🔴 Eroare conexiune (verifică regulile sau linkul)';
+          if (badge) badge.textContent = '🔴 Eroare sync';
+        } else {
+          if (modTxt) modTxt.textContent = customText || '🟡 Mod local (salvat pe telefon)';
+          if (badge) badge.textContent = '💾 Salvat local';
+        }
+      }
+
+      function isUserTyping() {
+        const el = document.activeElement;
+        if (!el) return false;
+        return el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT';
+      }
+
+      function mergeStateData(data) {
+        state = Object.assign(JSON.parse(JSON.stringify(DEF_STATE)), data || {});
+        state.photos = Object.assign({ couple: '', edi: '', ami: '' }, (data && data.photos) || {});
+        state.presets = Object.assign({ lights: '', sun: '', snowman: '' }, (data && data.presets) || {});
+        if (!Array.isArray(state.extraPols)) state.extraPols = [];
+        if (!Array.isArray(state.customItin)) state.customItin = [];
+        if (!Array.isArray(state.customChk)) state.customChk = [];
+        if (!Array.isArray(state.customArad)) state.customArad = [];
+        if (!Array.isArray(state.customBp)) state.customBp = [];
+        if (!Array.isArray(state.expenses)) state.expenses = [];
+        if (!Array.isArray(state.perfumes) || !state.perfumes.length) state.perfumes = JSON.parse(JSON.stringify(DEFAULT_PERFUMES));
+        if (typeof state.bkkLeft !== 'number') state.bkkLeft = 20;
+        state.updatedAt = Number(data && data.updatedAt) || 0;
+      }
+
+      async function pushToFirebase() {
+        const ep = getDbEndpoint();
+        if (!ep) return;
+        try {
+          const res = await fetch(ep, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(state)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          setSyncStatus('online');
+        } catch (e) {
+          setSyncStatus('error');
+        }
+      }
+
+      function schedulePush() {
+        if (!firebaseUrl) return;
+        clearTimeout(pushTimer);
+        pushTimer = setTimeout(pushToFirebase, 400);
+      }
+
+      async function pullFromFirebase(isInitial) {
+        const ep = getDbEndpoint();
+        if (!ep) return;
+        try {
+          const res = await fetch(ep, { method: 'GET', cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const remote = await res.json();
+          setSyncStatus('online');
+          if (!remote) {
+            if (isInitial || state.updatedAt > 0) {
+              if (!state.updatedAt) state.updatedAt = Date.now();
+              await pushToFirebase();
+            }
+            return;
+          }
+          const remoteTs = Number(remote.updatedAt) || 0;
+          const localTs = Number(state.updatedAt) || 0;
+          if (remoteTs > localTs || (isInitial && localTs === 0)) {
+            if (!isInitial && isUserTyping()) return;
+            mergeStateData(remote);
+            try { localStorage.setItem('ea_bp26_v2_' + pin, JSON.stringify(state)); } catch (e) {}
+            renderAll();
+          } else if (isInitial && localTs > remoteTs) {
+            await pushToFirebase();
+          }
+        } catch (e) {
+          setSyncStatus('error');
+        }
+      }
+
+      function startPolling() {
+        clearInterval(pollTimer);
+        if (!firebaseUrl) {
+          setSyncStatus('local');
+          return;
+        }
+        pullFromFirebase(true);
+        pollTimer = setInterval(() => {
+          if (document.visibilityState === 'visible') pullFromFirebase(false);
+        }, 4000);
+      }
+
+      function initFirebaseUrl() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const fromParam = cleanDbUrl(params.get('db'));
+          if (fromParam && fromParam.startsWith('https://')) {
+            firebaseUrl = fromParam;
+            localStorage.setItem('ea_bp26_fb_url', firebaseUrl);
+            return;
+          }
+          const saved = cleanDbUrl(localStorage.getItem('ea_bp26_fb_url'));
+          if (saved) {
+            firebaseUrl = saved;
+            return;
+          }
+        } catch (e) {}
+        firebaseUrl = cleanDbUrl(DEFAULT_FIREBASE_URL);
+      }
+
+      function loadLocal(code) {
+        try {
+          const raw = localStorage.getItem('ea_bp26_v2_' + code);
+          if (raw) mergeStateData(JSON.parse(raw));
+          else state = JSON.parse(JSON.stringify(DEF_STATE));
+        } catch (e) {
+          state = JSON.parse(JSON.stringify(DEF_STATE));
+        }
+      }
+
+      function saveState() {
+        state.updatedAt = Date.now();
+        try { localStorage.setItem('ea_bp26_v2_' + pin, JSON.stringify(state)); } catch (e) {}
+        schedulePush();
+      }
+
+      // =========================================================
+      // HELPERS & TOAST & SANTA
+      // =========================================================
+      let toastTimer = null;
+      function toast(msg, ico) {
+        const el = $('toast');
+        el.textContent = (ico ? ico + ' ' : '') + msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function flySanta() {
+        const s = $('santa-flyer');
+        s.classList.remove('fly');
+        void s.offsetWidth;
+        s.classList.add('fly');
+      }
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function miniAvatarHtml(who) {
+        if (!who) return '';
+        const k = who === 'Edi' ? 'edi' : 'ami';
+        const src = state.photos[k];
+        if (src) return `<span class="mini-by" title="Bifat de ${who}"><img src="${src}" alt="${who}"/></span>`;
+        return `<span class="mini-by" title="Bifat de ${who}">${who === 'Edi' ? '🎅' : '🦌'}</span>`;
+      }
+
+      // =========================================================
+      // SNOW ANIMATION
+      // =========================================================
+      function initSnow() {
+        const canvas = $('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0;
+        const flakes = [];
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+        for (let i = 0; i < 55; i++) {
+          flakes.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 1.2 + Math.random() * 2.8,
+            sp: 0.45 + Math.random() * 1.15,
+            dr: (Math.random() - 0.5) * 0.6
+          });
+        }
+        function loop() {
+          ctx.clearRect(0, 0, w, h);
+          if (snowOn) {
+            ctx.fillStyle = 'rgba(255, 250, 240, 0.8)';
+            ctx.beginPath();
+            for (const f of flakes) {
+              ctx.moveTo(f.x, f.y);
+              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+              f.y += f.sp;
+              f.x += f.dr;
+              if (f.y > h) { f.y = -6; f.x = Math.random() * w; }
+              if (f.x > w) f.x = 0;
+              if (f.x < 0) f.x = w;
+            }
+            ctx.fill();
+          }
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+      }
+
+      // =========================================================
+      // CLOCKS & COUNTDOWN
+      // =========================================================
+      function tickClocks() {
+        const now = new Date();
+        try {
+          $('clk-ro').textContent = now.toLocaleTimeString('ro-RO', { timeZone: 'Europe/Bucharest', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          $('clk-hu').textContent = now.toLocaleTimeString('ro-RO', { timeZone: 'Europe/Budapest', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        } catch (e) {
+          const pad = (n) => String(n).padStart(2, '0');
+          $('clk-ro').textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+          $('clk-hu').textContent = `${pad((now.getHours() + 23) % 24)}:${pad(now.getMinutes())}`;
+        }
+        const dep = new Date('2026-12-22T15:10:00+02:00');
+        const end = new Date('2026-12-28T08:00:00+02:00');
+        const diff = dep - now;
+        const cd = $('cd-badge');
+        if (!cd) return;
+        if (diff > 0) {
+          const d = Math.floor(diff / 86400000);
+          const hrs = Math.floor((diff % 86400000) / 3600000);
+          const mins = Math.floor((diff % 3600000) / 60000);
+          cd.textContent = `${d}z ${hrs}h ${mins}m până la tren 🚆`;
+        } else if (now <= end) {
+          cd.textContent = '🎄 SUNTEM ÎN AVENTURĂ! ✨';
+        } else {
+          cd.textContent = '❤️ Amintiri de neuitat 2026!';
+        }
+      }
+
+      // =========================================================
+      // PROFILE & TREE RENDERING
+      // =========================================================
+      function renderProfiles() {
+        const setRing = (id, src, fallback) => {
+          const el = $(id);
+          if (!el) return;
+          el.innerHTML = src ? `<img src="${src}" alt="Profil" />` : fallback;
+        };
+        setRing('login-couple-ring', state.photos.couple, '🎄❤️');
+        setRing('login-edi-ring', state.photos.edi, '🎅');
+        setRing('login-ami-ring', state.photos.ami, '🦌');
+
+        const curKey = user === 'Edi' ? 'edi' : 'ami';
+        setRing('hdr-avatar', state.photos[curKey], user === 'Edi' ? '🎅' : '🦌');
+        $('hdr-user-name').textContent = user;
+
+        // 3 Tree Photo Baubles
+        const setBauble = (k) => {
+          const img = $('bimg-' + k);
+          const txt = $('btxt-' + k);
+          if (!img || !txt) return;
+          if (state.photos[k]) {
+            img.setAttribute('href', state.photos[k]);
+            img.classList.remove('hidden');
+            txt.classList.add('hidden');
+          } else {
+            img.setAttribute('href', '');
+            img.classList.add('hidden');
+            txt.classList.remove('hidden');
+          }
+        };
+        setBauble('couple'); setBauble('edi'); setBauble('ami');
+      }
+
+      function renderTreeProgress() {
+        const allIds = [];
+        DAYS.forEach((d) => d.items.forEach((i) => allIds.push(i.id)));
+        state.customItin.forEach((i) => allIds.push(i.id));
+        CHALLENGES.forEach((c) => allIds.push(c.id));
+
+        const doneCount = allIds.filter((id) => state.checked[id]).length;
+        const pct = allIds.length ? Math.round((doneCount / allIds.length) * 100) : 0;
+        $('tree-pct').textContent = `${pct}% aprins`;
+        $('tree-bar').style.width = pct + '%';
+        $('tree-caption').textContent = pct === 100
+          ? '🌟 BRADUL E APRINS COMPLET! Crăciun magic Edi & Ami! ❤️'
+          : `${doneCount} din ${allIds.length} locuri & provocări bifate ✨`;
+
+        const colors = ['#ff4765', '#ffd466', '#3ee68c', '#5cc8ff', '#ff9447', '#f472b6', '#ffd466', '#ff4765', '#3ee68c', '#5cc8ff'];
+        const litCount = Math.round((pct / 100) * 10);
+        for (let i = 0; i < 10; i++) {
+          const o = $('orn-' + i);
+          if (!o) continue;
+          if (i < litCount) {
+            o.setAttribute('fill', colors[i]);
+            o.classList.add('lit');
+          } else {
+            o.setAttribute('fill', '#475569');
+            o.classList.remove('lit');
+          }
+        }
+        const star = $('tree-star');
+        if (star) {
+          if (pct >= 80) {
+            star.setAttribute('fill', '#ffd84d');
+            star.classList.add('star-lit');
+          } else {
+            star.setAttribute('fill', '#5e5235');
+            star.classList.remove('star-lit');
+          }
+        }
+      }
+
+      // =========================================================
+      // CHECKBOX TOGGLE
+      // =========================================================
+      function toggleItem(id, celebrate) {
+        const nowDone = !state.checked[id];
+        state.checked[id] = nowDone;
+        if (nowDone) {
+          state.checkedBy[id] = user;
+          state.checkedAt[id] = new Date().toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit' });
+          if (celebrate) {
+            flySanta();
+            toast(`Super ${user}! Provocare bifată!`, '🎅');
+          }
+        } else {
+          delete state.checkedBy[id];
+          delete state.checkedAt[id];
+        }
+        saveState();
+        renderAll();
+      }
+
+      // =========================================================
+      // RENDER ITINERARY
+      // =========================================================
+      function renderItinerary() {
+        const pills = $('day-pills');
+        pills.innerHTML = '';
+        DAYS.forEach((d) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'day-pill' + (d.id === activeDay ? ' active' : '');
+          b.textContent = d.label;
+          b.addEventListener('click', () => { activeDay = d.id; renderItinerary(); });
+          pills.appendChild(b);
+        });
+
+        const dayObj = DAYS.find((d) => d.id === activeDay) || DAYS[1];
+        $('day-note').innerHTML = `<div style="font-weight:800; color:var(--crimson); margin-bottom:3px;">${esc(dayObj.full)}</div><div>${esc(dayObj.note)}</div>`;
+
+        const items = dayObj.items.concat(state.customItin.filter((x) => x.day === activeDay));
+        const totalItin = DAYS.reduce((s, d) => s + d.items.length, 0) + state.customItin.length;
+        const doneItin = DAYS.reduce((s, d) => s + d.items.filter((i) => state.checked[i.id]).length, 0) + state.customItin.filter((i) => state.checked[i.id]).length;
+        $('itin-prog-lbl').textContent = `${doneItin}/${totalItin} bifate`;
+
+        const list = $('itin-list');
+        list.innerHTML = '';
+        items.forEach((it) => {
+          const done = !!state.checked[it.id];
+          const row = document.createElement('div');
+          row.className = 'item-row' + (done ? ' done' : '');
+          const mapBtn = it.map
+            ? `<a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(it.map)}" target="_blank" rel="noopener">📍 Google Maps</a>`
+            : '';
+          const byBadge = done && state.checkedBy[it.id]
+            ? `<span style="font-size:11px; color:#156947; font-weight:700; margin-left:6px;">✓ ${state.checkedBy[it.id]}${miniAvatarHtml(state.checkedBy[it.id])}</span>`
+            : '';
+          const delBtn = it.custom
+            ? `<button type="button" class="btn btn-ghost btn-sm del-ci" data-id="${it.id}" style="padding:3px 7px; margin-left:auto;">🗑️</button>`
+            : '';
+          row.innerHTML = `
+            <button type="button" class="chk-box" aria-label="Bifează">${done ? '✓' : ''}</button>
+            <div style="flex:1; min-width:0;">
+              <div class="item-title" style="font-weight:800; font-size:13.5px;">
+                <span class="time-badge">${esc(it.time || 'Flex')}</span>${esc(it.title)} ${byBadge}
+              </div>
+              ${it.desc ? `<div style="font-size:12px; color:#4b5563; margin-top:3px; line-height:1.45;">${esc(it.desc)}</div>` : ''}
+              ${mapBtn}
+            </div>
+            ${delBtn}
+          `;
+          row.querySelector('.chk-box').addEventListener('click', () => toggleItem(it.id, false));
+          const db = row.querySelector('.del-ci');
+          if (db) {
+            db.addEventListener('click', () => {
+              state.customItin = state.customItin.filter((x) => x.id !== it.id);
+              saveState(); renderAll();
+            });
+          }
+          list.appendChild(row);
+        });
+      }
+
+      // =========================================================
+      // RENDER CHECKLIST & BKK
+      // =========================================================
+      function renderChecklist() {
+        $('bkk-left-lbl').textContent = state.bkkLeft;
+        const grid = $('bkk-grid');
+        grid.innerHTML = '';
+        for (let i = 1; i <= 20; i++) {
+          const used = i > state.bkkLeft;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'bkk-tkt' + (used ? ' used' : '');
+          b.textContent = '#' + i;
+          b.addEventListener('click', () => {
+            state.bkkLeft = used ? i : i - 1;
+            saveState(); renderChecklist();
+          });
+          grid.appendChild(b);
+        }
+
+        const all = DEFAULT_CHECKLIST.concat(state.customChk);
+        const done = all.filter((x) => state.checked[x.id]).length;
+        $('chk-prog-lbl').textContent = `${done}/${all.length}`;
+        $('chk-bar').style.width = (all.length ? Math.round((done / all.length) * 100) : 0) + '%';
+
+        const list = $('chk-list');
+        list.innerHTML = '';
+        all.forEach((it) => {
+          const isDone = !!state.checked[it.id];
+          const row = document.createElement('div');
+          row.className = 'item-row' + (isDone ? ' done' : '');
+          row.innerHTML = `
+            <button type="button" class="chk-box">${isDone ? '✓' : ''}</button>
+            <div class="item-title" style="flex:1; font-size:13px; font-weight:600; padding-top:2px;">
+              ${esc(it.text)} ${isDone ? miniAvatarHtml(state.checkedBy[it.id]) : ''}
+            </div>
+            ${it.custom ? `<button type="button" class="btn btn-ghost btn-sm del-ck" style="padding:3px 7px;">🗑️</button>` : ''}
+          `;
+          row.querySelector('.chk-box').addEventListener('click', () => toggleItem(it.id, false));
+          const del = row.querySelector('.del-ck');
+          if (del) del.addEventListener('click', () => { state.customChk = state.customChk.filter((x) => x.id !== it.id); saveState(); renderChecklist(); });
+          list.appendChild(row);
+        });
+      }
+
+      // =========================================================
+      // RENDER SHOPPING
+      // =========================================================
+      function renderShopList(containerId, defaults, customKey) {
+        const list = $(containerId);
+        list.innerHTML = '';
+        const all = defaults.concat(state[customKey]);
+        all.forEach((it) => {
+          const isDone = !!state.checked[it.id];
+          const row = document.createElement('div');
+          row.className = 'item-row' + (isDone ? ' done' : '');
+          row.style.padding = '8px 10px';
+          row.innerHTML = `
+            <button type="button" class="chk-box">${isDone ? '✓' : ''}</button>
+            <div class="item-title" style="flex:1; font-size:12.5px; font-weight:600; padding-top:2px;">
+              ${it.cat ? `<span class="tag" style="margin-right:4px; font-size:10px;">${esc(it.cat)}</span>` : ''}${esc(it.text)} ${isDone ? miniAvatarHtml(state.checkedBy[it.id]) : ''}
+            </div>
+            ${it.custom ? `<button type="button" class="btn btn-ghost btn-sm del-sh" style="padding:2px 7px;">🗑️</button>` : ''}
+          `;
+          row.querySelector('.chk-box').addEventListener('click', () => toggleItem(it.id, false));
+          const del = row.querySelector('.del-sh');
+          if (del) del.addEventListener('click', () => { state[customKey] = state[customKey].filter((x) => x.id !== it.id); saveState(); renderShopping(); });
+          list.appendChild(row);
+        });
+      }
+
+      function renderShopping() {
+        renderShopList('shop-arad-list', SHOP_ARAD, 'customArad');
+        renderShopList('shop-bp-list', SHOP_BP, 'customBp');
+      }
+
+      // =========================================================
+      // RENDER BUDGET
+      // =========================================================
+      function renderBudget() {
+        const limit = 1500;
+        const rate = Number($('conv-rate').value) || 78;
+        let total = 0, ediTot = 0, amiTot = 0;
+        state.expenses.forEach((e) => {
+          const ron = e.curr === 'HUF' ? (e.amt / rate) : e.amt;
+          total += ron;
+          if (e.by === 'Edi') ediTot += ron; else amiTot += ron;
+        });
+        const left = limit - total;
+        const pct = Math.min(100, Math.round((total / limit) * 100));
+        $('bud-spent').textContent = `${Math.round(total)} RON`;
+        $('bud-left').textContent = `${Math.round(left)} RON`;
+        $('bud-left').style.color = left < 0 ? '#dc2626' : '#156947';
+        $('bud-pct').textContent = `${pct}%`;
+        $('bud-bar').style.width = pct + '%';
+        $('bud-split').textContent = `🎅 Edi: ${Math.round(ediTot)} RON • 🦌 Ami: ${Math.round(amiTot)} RON`;
+
+        const list = $('exp-list');
+        if (!state.expenses.length) {
+          list.innerHTML = '<div style="font-size:12.5px; color:#6b7280; text-align:center; padding:10px;">Încă nu ați adăugat cheltuieli. Sunteți la 0 / 1.500 RON! 🎉</div>';
+          return;
+        }
+        list.innerHTML = '';
+        state.expenses.slice().reverse().forEach((e) => {
+          const ron = e.curr === 'HUF' ? Math.round(e.amt / rate) : Math.round(e.amt);
+          const row = document.createElement('div');
+          row.className = 'item-row';
+          row.innerHTML = `
+            <div style="flex:1;">
+              <div style="font-weight:800; font-size:13px;">${esc(e.name)} <span class="tag">${esc(e.cat)}</span></div>
+              <div style="font-size:11.5px; color:#4b5563;">${e.amt} ${e.curr} (~${ron} RON) • Plătit de ${esc(e.by)} ${miniAvatarHtml(e.by)}</div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm del-ex">🗑️</button>
+          `;
+          row.querySelector('.del-ex').addEventListener('click', () => {
+            state.expenses = state.expenses.filter((x) => x.id !== e.id);
+            saveState(); renderBudget();
+          });
+          list.appendChild(row);
+        });
+      }
+
+      // =========================================================
+      // RENDER FUN: CHALLENGES, PERFUMES, POLAROIDS
+      // =========================================================
+      function renderFun() {
+        // Challenges
+        const doneCh = CHALLENGES.filter((c) => state.checked[c.id]).length;
+        $('chal-prog-lbl').textContent = `${doneCh}/${CHALLENGES.length}`;
+        const cl = $('chal-list');
+        cl.innerHTML = '';
+        CHALLENGES.forEach((c) => {
+          const isDone = !!state.checked[c.id];
+          const row = document.createElement('div');
+          row.className = 'item-row' + (isDone ? ' done' : '');
+          row.style.padding = '8px 10px';
+          row.innerHTML = `
+            <button type="button" class="chk-box">${isDone ? '✓' : ''}</button>
+            <div class="item-title" style="flex:1; font-size:12.5px; font-weight:600; padding-top:2px;">
+              ${esc(c.text)} ${isDone ? miniAvatarHtml(state.checkedBy[c.id]) : ''}
+            </div>
+          `;
+          row.querySelector('.chk-box').addEventListener('click', () => toggleItem(c.id, true));
+          cl.appendChild(row);
+        });
+
+        // Perfumes
+        const pl = $('perf-list');
+        pl.innerHTML = '';
+        state.perfumes.forEach((p) => {
+          const row = document.createElement('div');
+          row.className = 'item-row';
+          row.innerHTML = `
+            <div style="flex:1;">
+              <div style="font-weight:800; font-size:13px;">🧴 ${esc(p.name)} <span class="tag">${esc(p.rate)}</span></div>
+              <div style="font-size:11.5px; color:#4b5563;"><strong>${esc(p.shop)}</strong>${p.note ? ' — ' + esc(p.note) : ''}</div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm del-pf">🗑️</button>
+          `;
+          row.querySelector('.del-pf').addEventListener('click', () => {
+            state.perfumes = state.perfumes.filter((x) => x.id !== p.id);
+            saveState(); renderFun();
+          });
+          pl.appendChild(row);
+        });
+
+        // Polaroids
+        const pg = $('polaroid-grid');
+        pg.innerHTML = '';
+        PRESET_POLAROIDS.forEach((pr) => {
+          const src = state.presets[pr.key];
+          const card = document.createElement('div');
+          card.className = 'polaroid';
+          card.innerHTML = `
+            <div class="polaroid-img">
+              ${src ? `<img src="${src}" alt="${esc(pr.title)}" />` : `<div style="font-size:28px;">📸</div><div style="font-size:11px; padding:4px 8px;">Apasă să încarci poza</div>`}
+            </div>
+            <div style="font-size:11.5px; font-weight:700; margin-top:7px; line-height:1.3;">${esc(pr.title)}</div>
+            <div class="flex justify-center gap-1 mt-2">
+              <label class="btn btn-ghost btn-sm" style="font-size:10.5px; padding:4px 8px; cursor:pointer;">
+                📁 ${src ? 'Schimbă' : 'Încarcă'}
+                <input type="file" accept="image/*" class="hidden p-up" />
+              </label>
+            </div>
+          `;
+          const box = card.querySelector('.polaroid-img');
+          const inp = card.querySelector('.p-up');
+          box.addEventListener('click', () => {
+            if (src) openLightbox(src, pr.title);
+            else inp.click();
+          });
+          inp.addEventListener('change', (e) => {
+            const f = e.target.files[0];
+            if (!f) return;
+            compressImage(f, 620, 0.78, (dataUrl) => {
+              state.presets[pr.key] = dataUrl;
+              saveState(); renderFun();
+              toast('Poză adăugată în album! 📷', '✨');
+            });
+          });
+          pg.appendChild(card);
+        });
+
+        state.extraPols.forEach((ep) => {
+          const card = document.createElement('div');
+          card.className = 'polaroid';
+          card.innerHTML = `
+            <div class="polaroid-img"><img src="${ep.src}" alt="${esc(ep.title)}" /></div>
+            <div style="font-size:11.5px; font-weight:700; margin-top:7px;">${esc(ep.title)}</div>
+            <button type="button" class="btn btn-ghost btn-sm mt-2 del-ep" style="font-size:10.5px; padding:3px 8px;">🗑️ Șterge</button>
+          `;
+          card.querySelector('.polaroid-img').addEventListener('click', () => openLightbox(ep.src, ep.title));
+          card.querySelector('.del-ep').addEventListener('click', () => {
+            state.extraPols = state.extraPols.filter((x) => x.id !== ep.id);
+            saveState(); renderFun();
+          });
+          pg.appendChild(card);
+        });
+      }
+
+      function openLightbox(src, title) {
+        $('lb-img').src = src;
+        $('lb-title').textContent = title || 'Amintire Edi & Ami';
+        $('lightbox').classList.remove('hidden');
+      }
+
+      function compressImage(file, maxW, quality, cb) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            cb(c.toDataURL('image/jpeg', quality));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // =========================================================
+      // PHOTO STUDIO (CROP / ZOOM / PAN)
+      // =========================================================
+      function drawStudio() {
+        const c = $('studio-canvas');
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#102a22';
+        ctx.fillRect(0, 0, c.width, c.height);
+        if (!studioImg) {
+          ctx.fillStyle = '#f6c967';
+          ctx.font = 'bold 24px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(studioSlot === 'couple' ? '❤️ Cuplu' : (studioSlot === 'edi' ? '🎅 Edi' : '🦌 Ami'), 160, 168);
+          return;
+        }
+        const zoom = Number($('rng-zoom').value) / 100;
+        const ox = Number($('rng-x').value);
+        const oy = Number($('rng-y').value);
+        const base = Math.max(c.width / studioImg.width, c.height / studioImg.height);
+        const w = studioImg.width * base * zoom;
+        const h = studioImg.height * base * zoom;
+        const x = (c.width - w) / 2 + ox;
+        const y = (c.height - h) / 2 + oy;
+        ctx.drawImage(studioImg, x, y, w, h);
+      }
+
+      function openStudio(slot) {
+        studioSlot = slot || 'couple';
+        ['couple', 'edi', 'ami'].forEach((s) => {
+          const b = $('slot-' + s);
+          b.className = 'btn btn-sm ' + (s === studioSlot ? 'btn-red' : 'btn-ghost');
+        });
+        $('rng-zoom').value = 100; $('lbl-zoom').textContent = '100%';
+        $('rng-x').value = 0; $('lbl-x').textContent = '0';
+        $('rng-y').value = 0; $('lbl-y').textContent = '0';
+        const existing = state.photos[studioSlot];
+        if (existing) {
+          const im = new Image();
+          im.onload = () => { studioImg = im; drawStudio(); };
+          im.src = existing;
+        } else {
+          studioImg = null;
+          drawStudio();
+        }
+        $('studio-modal').classList.remove('hidden');
+      }
+
+      // =========================================================
+      // WHATSAPP SHARE
+      // =========================================================
+      function isPublicUrl() {
+        const h = window.location.protocol + '//' + window.location.host;
+        return window.location.protocol.startsWith('http') && !h.includes('localhost') && !h.includes('127.0.0.1');
+      }
+
+      function buildWaMsg() {
+        const p = user === 'Edi' ? 'Ami' : 'Edi';
+        let u = ($('pub-url').value || state.pubUrl || (isPublicUrl() ? window.location.href.split('?')[0] : '')).trim();
+        if (u && firebaseUrl && !u.includes('db=')) {
+          const sep = u.includes('?') ? '&' : '?';
+          u = `${u}${sep}db=${encodeURIComponent(firebaseUrl)}`;
+        }
+        let m = `🎄✨ Hei ${p}! Aplicația noastră magică de Crăciun pentru Budapesta 2026 e gata! 🎅❤️\n🔑 Codul nostru secret: ${pin}`;
+        if (u) m += `\n🔗 Link: ${u}`;
+        m += `\nAbia aștept să bifăm tot împreună! ⛄🎁`;
+        return m;
+      }
+
+      function refreshWaLinks() {
+        const msg = $('wa-msg').value;
+        $('wa-web-link').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msg);
+        $('wa-app-link').href = 'whatsapp://send?text=' + encodeURIComponent(msg);
+      }
+
+      function openShareModal() {
+        if (!$('pub-url').value) {
+          $('pub-url').value = state.pubUrl || (isPublicUrl() ? window.location.href.split('?')[0] : '');
+        }
+        $('wa-msg').value = buildWaMsg();
+        refreshWaLinks();
+        $('share-modal').classList.remove('hidden');
+      }
+
+      // =========================================================
+      // AUTH & NAVIGATION
+      // =========================================================
+      function pickUser(who) {
+        user = who;
+        $('pick-edi').classList.toggle('active', who === 'Edi');
+        $('pick-ami').classList.toggle('active', who === 'Ami');
+      }
+
+      function enterApp() {
+        const code = ($('pin-input').value || '').trim();
+        if (code.length < 3) {
+          $('login-err').textContent = '⚠️ Introdu codul secret (prestabilit: 2312).';
+          $('login-err').classList.remove('hidden');
+          return;
+        }
+        $('login-err').classList.add('hidden');
+        pin = code;
+        try {
+          localStorage.setItem('ea_bp26_user', user);
+          localStorage.setItem('ea_bp26_pin', pin);
+        } catch (e) {}
+        loadLocal(pin);
+        $('login-screen').classList.add('hidden');
+        $('main-app').classList.remove('hidden');
+        $('mobile-nav').classList.remove('hidden');
+        renderAll();
+        startPolling();
+        toast(`Crăciun magic, ${user}!`, '🎄');
+      }
+
+      function switchTab(tabId) {
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+        const t = $('tab-' + tabId);
+        if (t) t.classList.remove('hidden');
+        document.querySelectorAll('[data-tab]').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
+        });
+      }
+
+      function renderAll() {
+        renderProfiles();
+        renderTreeProgress();
+        renderItinerary();
+        renderChecklist();
+        renderShopping();
+        renderBudget();
+        renderFun();
+      }
+
+      // =========================================================
+      // INIT & EVENT LISTENERS
+      // =========================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        initFirebaseUrl();
+        initSnow();
+        tickClocks();
+        setInterval(tickClocks, 1000);
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && firebaseUrl && !$('main-app').classList.contains('hidden')) {
+            pullFromFirebase(false);
+          }
+        });
+
+        // Login events
+        $('pick-edi').addEventListener('click', () => pickUser('Edi'));
+        $('pick-ami').addEventListener('click', () => pickUser('Ami'));
+        $('btn-enter').addEventListener('click', enterApp);
+        $('pin-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') enterApp(); });
+        $('btn-pin-help').addEventListener('click', () => $('pin-help-box').classList.toggle('hidden'));
+        $('btn-autofill-pin').addEventListener('click', () => {
+          $('pin-input').value = '2312';
+          toast('Codul 2312 a fost completat!', '🔑');
+        });
+        $('btn-login-studio').addEventListener('click', () => openStudio('couple'));
+        $('login-couple-ring').addEventListener('click', () => openStudio('couple'));
+
+        // Header & Switch User
+        $('btn-switch-user').addEventListener('click', () => {
+          pickUser(user === 'Edi' ? 'Ami' : 'Edi');
+          try { localStorage.setItem('ea_bp26_user', user); } catch (e) {}
+          renderProfiles();
+          toast(`Ai trecut pe profilul ${user}!`, user === 'Edi' ? '🎅' : '🦌');
+        });
+        $('hdr-avatar').addEventListener('click', () => openStudio(user === 'Edi' ? 'edi' : 'ami'));
+        $('bauble-couple').addEventListener('click', () => openStudio('couple'));
+        $('bauble-edi').addEventListener('click', () => openStudio('edi'));
+        $('bauble-ami').addEventListener('click', () => openStudio('ami'));
+
+        // Tabs
+        document.querySelectorAll('[data-tab]').forEach((b) => {
+          b.addEventListener('click', () => switchTab(b.getAttribute('data-tab')));
+        });
+
+        // Studio modal
+        $('btn-open-studio').addEventListener('click', () => openStudio('couple'));
+        $('btn-close-studio').addEventListener('click', () => $('studio-modal').classList.add('hidden'));
+        $('slot-couple').addEventListener('click', () => openStudio('couple'));
+        $('slot-edi').addEventListener('click', () => openStudio('edi'));
+        $('slot-ami').addEventListener('click', () => openStudio('ami'));
+        $('studio-file').addEventListener('change', (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = (ev) => {
+            const im = new Image();
+            im.onload = () => { studioImg = im; drawStudio(); };
+            im.src = ev.target.result;
+          };
+          r.readAsDataURL(f);
+          e.target.value = '';
+        });
+        $('btn-use-couple').addEventListener('click', () => {
+          if (!state.photos.couple) return toast('Încarcă mai întâi Poza de Cuplu!', '📸');
+          const im = new Image();
+          im.onload = () => { studioImg = im; drawStudio(); toast('Folosește Zoom & Stânga/Dreapta!', '✂️'); };
+          im.src = state.photos.couple;
+        });
+        $('btn-del-slot').addEventListener('click', () => {
+          state.photos[studioSlot] = '';
+          studioImg = null;
+          drawStudio();
+          saveState();
+          renderProfiles();
+          toast('Poză ștearsă.', '🗑️');
+        });
+        ['rng-zoom', 'rng-x', 'rng-y'].forEach((id) => {
+          $(id).addEventListener('input', () => {
+            $('lbl-zoom').textContent = $('rng-zoom').value + '%';
+            $('lbl-x').textContent = $('rng-x').value;
+            $('lbl-y').textContent = $('rng-y').value;
+            drawStudio();
+          });
+        });
+        $('btn-save-photo').addEventListener('click', () => {
+          if (!studioImg) return toast('Alege mai întâi o poză!', '⚠️');
+          state.photos[studioSlot] = $('studio-canvas').toDataURL('image/jpeg', 0.8);
+          saveState();
+          renderProfiles();
+          $('studio-modal').classList.add('hidden');
+          toast('Poza a fost salvată pe profil și pe brad!', '🎄');
+        });
+
+        // Share modal
+        $('btn-open-share').addEventListener('click', openShareModal);
+        $('btn-close-share').addEventListener('click', () => $('share-modal').classList.add('hidden'));
+        $('pub-url').addEventListener('input', () => {
+          state.pubUrl = $('pub-url').value.trim();
+          saveState();
+          $('wa-msg').value = buildWaMsg();
+          refreshWaLinks();
+        });
+        $('wa-msg').addEventListener('input', refreshWaLinks);
+        $('btn-copy-wa').addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText($('wa-msg').value);
+            toast('Mesajul a fost copiat! 📋', '✅');
+          } catch (e) {
+            $('wa-msg').select();
+            document.execCommand('copy');
+            toast('Mesaj copiat! 📋', '✅');
+          }
+        });
+        $('btn-native-share').addEventListener('click', async () => {
+          if (navigator.share) {
+            try { await navigator.share({ title: 'Edi & Ami — Budapesta 2026', text: $('wa-msg').value }); } catch (e) {}
+          } else {
+            toast('Folosește butonul WhatsApp sau Copiază mesajul.', '💌');
+          }
+        });
+
+        // Lightbox
+        $('btn-close-lb').addEventListener('click', () => $('lightbox').classList.add('hidden'));
+        $('lightbox').addEventListener('click', (e) => { if (e.target === $('lightbox')) $('lightbox').classList.add('hidden'); });
+
+        // Sync & Backup modal
+        $('btn-open-sync').addEventListener('click', () => {
+          $('fb-url-in').value = firebaseUrl || '';
+          setSyncStatus(syncState);
+          $('sync-modal').classList.remove('hidden');
+        });
+        $('btn-close-sync').addEventListener('click', () => $('sync-modal').classList.add('hidden'));
+        $('btn-fb-connect').addEventListener('click', () => {
+          const u = cleanDbUrl($('fb-url-in').value);
+          if (!u || !u.startsWith('https://')) return toast('Introdu un URL Firebase valid (https://...)', '⚠️');
+          firebaseUrl = u;
+          try { localStorage.setItem('ea_bp26_fb_url', firebaseUrl); } catch (e) {}
+          toast('Conectare la Firebase...', '☁️');
+          startPolling();
+        });
+        $('btn-fb-now').addEventListener('click', async () => {
+          if (!firebaseUrl) return toast('Introdu mai întâi URL-ul Firebase!', '⚠️');
+          await pullFromFirebase(false);
+          await pushToFirebase();
+          toast('Sincronizat acum!', '🔄');
+        });
+        $('btn-fb-disconnect').addEventListener('click', () => {
+          firebaseUrl = '';
+          clearInterval(pollTimer);
+          clearTimeout(pushTimer);
+          try { localStorage.removeItem('ea_bp26_fb_url'); } catch (e) {}
+          $('fb-url-in').value = '';
+          setSyncStatus('local');
+          toast('Deconectat. Mod local activ.', '💾');
+        });
+        $('btn-export-json').addEventListener('click', () => {
+          try {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'edi-ami-budapesta-backup.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            toast('Backup descărcat! 💾', '⬇️');
+          } catch (e) { toast('Eroare la descărcare.', '⚠️'); }
+        });
+        $('import-json-in').addEventListener('change', (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = (ev) => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+              mergeStateData(parsed);
+              saveState();
+              renderAll();
+              toast('Backup restaurat cu succes! ✨', '⬆️');
+            } catch (err) { toast('Fișier backup invalid!', '⚠️'); }
+          };
+          r.readAsText(f);
+          e.target.value = '';
+        });
+
+        // Snow toggle
+        $('btn-snow').addEventListener('click', () => {
+          snowOn = !snowOn;
+          $('btn-snow').textContent = snowOn ? '❄️ ON' : '❄️ OFF';
+        });
+
+        // Custom itinerary add
+        $('btn-add-itin').addEventListener('click', () => {
+          const title = $('add-itin-title').value.trim();
+          if (!title) return toast('Scrie numele locului / activității!', '⚠️');
+          state.customItin.push({
+            id: 'ci_' + Date.now(),
+            day: activeDay,
+            time: $('add-itin-time').value.trim() || 'Flex',
+            title,
+            desc: $('add-itin-desc').value.trim(),
+            map: title + ' Budapest',
+            custom: true
+          });
+          $('add-itin-time').value = '';
+          $('add-itin-title').value = '';
+          $('add-itin-desc').value = '';
+          saveState(); renderAll();
+          toast('Adăugat în itinerar!', '🗺️');
+        });
+
+        // BKK tickets
+        $('btn-bkk-use2').addEventListener('click', () => {
+          if (state.bkkLeft < 2) return toast('Mai aveți sub 2 bilete!', '⚠️');
+          state.bkkLeft -= 2; saveState(); renderChecklist();
+          toast('2 bilete BKK validate (Edi & Ami)! 🚇', '✅');
+        });
+        $('btn-bkk-use1').addEventListener('click', () => {
+          if (state.bkkLeft < 1) return;
+          state.bkkLeft -= 1; saveState(); renderChecklist();
+        });
+        $('btn-bkk-reset').addEventListener('click', () => {
+          state.bkkLeft = 20; saveState(); renderChecklist();
+          toast('Bilete BKK resetate la 20.', '↺');
+        });
+
+        // Add checklist / shopping
+        $('btn-add-chk').addEventListener('click', () => {
+          const t = $('add-chk-in').value.trim();
+          if (!t) return;
+          state.customChk.push({ id: 'cc_' + Date.now(), text: t, custom: true });
+          $('add-chk-in').value = '';
+          saveState(); renderChecklist();
+        });
+        $('btn-add-arad').addEventListener('click', () => {
+          const t = $('add-arad-in').value.trim();
+          if (!t) return;
+          state.customArad.push({ id: 'ca_' + Date.now(), text: t, custom: true });
+          $('add-arad-in').value = '';
+          saveState(); renderShopping();
+        });
+        $('btn-add-bp').addEventListener('click', () => {
+          const t = $('add-bp-in').value.trim();
+          if (!t) return;
+          state.customBp.push({ id: 'cb_' + Date.now(), text: t, custom: true });
+          $('add-bp-in').value = '';
+          saveState(); renderShopping();
+        });
+
+        // Converter & Budget
+        $('conv-huf').addEventListener('input', () => {
+          const r = Number($('conv-rate').value) || 78;
+          const v = Number($('conv-huf').value);
+          $('conv-ron').value = v ? (v / r).toFixed(1) : '';
+        });
+        $('conv-ron').addEventListener('input', () => {
+          const r = Number($('conv-rate').value) || 78;
+          const v = Number($('conv-ron').value);
+          $('conv-huf').value = v ? Math.round(v * r) : '';
+        });
+        $('conv-rate').addEventListener('input', () => {
+          renderBudget();
+          if ($('conv-huf').value) $('conv-huf').dispatchEvent(new Event('input'));
+        });
+        document.querySelectorAll('.q-huf').forEach((b) => {
+          b.addEventListener('click', () => {
+            $('conv-huf').value = b.getAttribute('data-val');
+            $('conv-huf').dispatchEvent(new Event('input'));
+          });
+        });
+        $('btn-add-exp').addEventListener('click', () => {
+          const name = $('exp-name').value.trim();
+          const amt = Number($('exp-amt').value);
+          if (!name || !amt || amt <= 0) return toast('Completează numele și suma!', '⚠️');
+          state.expenses.push({
+            id: 'ex_' + Date.now(),
+            name,
+            amt,
+            curr: $('exp-curr').value,
+            cat: $('exp-cat').value,
+            by: user
+          });
+          $('exp-name').value = '';
+          $('exp-amt').value = '';
+          saveState(); renderBudget();
+          toast('Cheltuială adăugată!', '💰');
+        });
+
+        // Magic globe
+        $('magic-globe').addEventListener('click', () => {
+          const g = $('magic-globe');
+          g.classList.remove('shake');
+          void g.offsetWidth;
+          g.classList.add('shake');
+          const idea = GLOBE_IDEAS[Math.floor(Math.random() * GLOBE_IDEAS.length)];
+          $('globe-result').textContent = idea;
+        });
+
+        // Add Perfume
+        $('btn-add-perf').addEventListener('click', () => {
+          const name = $('perf-name').value.trim();
+          if (!name) return toast('Scrie numele parfumului!', '🧴');
+          state.perfumes.push({
+            id: 'pf_' + Date.now(),
+            name,
+            shop: $('perf-shop').value.trim() || 'Budapesta',
+            note: $('perf-note').value.trim(),
+            rate: $('perf-rate').value
+          });
+          $('perf-name').value = '';
+          $('perf-shop').value = '';
+          $('perf-note').value = '';
+          saveState(); renderFun();
+          toast('Parfum salvat în jurnal! 🧴', '✨');
+        });
+
+        // Add Polaroid
+        $('add-pol-file').addEventListener('change', (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const caption = prompt('Titlu drăguț pentru poză:', 'Amintire magică în Budapesta 🎄') || 'Edi & Ami • Budapesta ❤️';
+          compressImage(f, 620, 0.78, (dataUrl) => {
+            state.extraPols.push({ id: 'pl_' + Date.now(), src: dataUrl, title: caption });
+            saveState(); renderFun();
+            toast('Polaroid nou adăugat! 📷', '❤️');
+          });
+          e.target.value = '';
+        });
+
+        // Auto-restore saved session
+        try {
+          const su = localStorage.getItem('ea_bp26_user');
+          const sp = localStorage.getItem('ea_bp26_pin');
+          loadLocal(sp || '2312');
+          renderProfiles();
+          if (su && sp) {
+            pickUser(su);
+            $('pin-input').value = sp;
+            enterApp();
+          }
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
